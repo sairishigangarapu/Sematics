@@ -2,7 +2,7 @@
 
 > **Published Paper (alphaXiv):** [**A Formal Semantic Kernel for AI Knowledge and Software Factories: Separating Storage, Gated Transitions, Scope, and Learned Interpretation**](https://www.alphaxiv.org/abs/2612.formal-semantic-kernel-ai-factories)  
 > **Authors:** Sai Rishi Gangarapu, Narendra Kanchi (PES University)  
-> **Local PDFs & LaTeX Sources:** [arXiv Preprint (`main.pdf`)](Paper/manuscript/main.pdf) · [ACM (`main_acm.pdf`)](Paper/manuscript/main_acm.pdf) · [IEEE (`main_ieee_standalone.pdf`)](Paper/manuscript/main_ieee_standalone.pdf) · [NeurIPS (`main_neurips.pdf`)](Paper/manuscript/main_neurips.pdf) · [Manuscript README](Paper/manuscript/README.md)
+> **Preprint PDF & LaTeX Source:** [`Paper/manuscript/main.pdf`](Paper/manuscript/main.pdf) · [`Paper/manuscript/main.tex`](Paper/manuscript/main.tex)
 
 The Semantic Ontology Foundation (SOF) is a mathematical theory of semantic existence.
 
@@ -16,7 +16,7 @@ Building on the frozen Volume I monograph below, this repository includes the co
 
 | Directory | Contents | Highlights |
 | :--- | :--- | :--- |
-| [`Paper/`](Paper/) | Multi-venue LaTeX manuscript (`arXiv`, `ACM`, `IEEE`, `NeurIPS`), BibTeX, and distilled kernel specs | Read the paper on [**alphaXiv**](https://www.alphaxiv.org/abs/2612.formal-semantic-kernel-ai-factories) or locally in [`Paper/manuscript/`](Paper/manuscript/) |
+| [`Paper/`](Paper/) | Canonical LaTeX manuscript (`main.tex`, `body.tex`, `references.bib`, `main.pdf`) and distilled kernel specs | Read the paper on [**alphaXiv**](https://www.alphaxiv.org/abs/2612.formal-semantic-kernel-ai-factories) or [`Paper/manuscript/main.pdf`](Paper/manuscript/main.pdf) |
 | [`formal_lean/`](formal_lean/) | Machine-checked **Lean 4.36.0** formalization of the minimal SOF semantic kernel | **10 verified safety theorems** (`lake build`: 10/10 jobs passed, **0 `sorry`s**) |
 | [`implementation/`](implementation/) | Python 3.12 reference kernel (`sof_kernel/`), Chapter 8 conformance suite (`tests/`), and benchmark harnesses (`benchmarks/`) | **100.0%** on `BM-1`–`BM-4` (1.50 ms write / 0.33 ms judgment); **92.0%** vs. 52.0% Prompt Safety / 28.0% RAG on 1.02M-doc **`KSF-Bench v2`** (`Qwen2.5-7B-Instruct`); **76.2%** overall (**100%** `SWE-bench Lite`, **90%** `MultiNLI`) across 4 public benchmarks |
 

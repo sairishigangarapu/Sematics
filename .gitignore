@@ -19,5 +19,10 @@ Paper/manuscript/*.log
 Paper/manuscript/*.out
 Paper/manuscript/*.toc
 
-# Local scratch reports
+# Local scratch reports & venue-specific submission builds (keep canonical main.pdf/main.tex in git)
 language-check-report.pdf
+Paper/manuscript/main_acm.*
+Paper/manuscript/main_ieee.*
+Paper/manuscript/main_ieee_standalone.*
+Paper/manuscript/main_neurips.*
+Paper/manuscript/neurips_2025.sty

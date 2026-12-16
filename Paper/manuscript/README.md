@@ -1,26 +1,21 @@
-# SOF Knowledge & Software Factory Manuscript (Multi-Venue Suite)
+# SOF Knowledge & Software Factory Manuscript
+
+**Published Preprint (alphaXiv):** https://www.alphaxiv.org/abs/2612.formal-semantic-kernel-ai-factories
 
 **Authors:**
 - **Sai Rishi Gangarapu** — PES University (`sairishigangarapu@gmail.com`)
 - **Narendra Kanchi** — PES University (`kanchinarendra07@gmail.com`)
 
-## Shared Architecture (Zero Duplication)
-All four venue targets share the exact same canonical paper body ([`body.tex`](body.tex)) and bibliography ([`references.bib`](references.bib)). Edit `body.tex` once to update every venue target automatically.
+## Canonical Files
+- [`main.pdf`](main.pdf) — Compiled preprint PDF
+- [`main.tex`](main.tex) — Preprint LaTeX wrapper
+- [`body.tex`](body.tex) — Paper body (Sections 1–8)
+- [`references.bib`](references.bib) — Complete BibTeX bibliography
 
-| File | Target Venues | Document Class / Style |
-| :--- | :--- | :--- |
-| `main.tex` | **arXiv / Technical Report Preprint** | `article` (11pt, A4, clean preprint) |
-| `main_acm.tex` | **ACM (ICSE, FSE, OOPSLA, POPL, SIGMOD)** | `acmart` (`sigconf`; add `review,anonymous` for double-blind) |
-| `main_ieee.tex` | **IEEE (ICSE-IEEE, ASE, ICDE, IEEE S&P)** | `IEEEtran` (`conference`) |
-| `main_neurips.tex` | **ML/AI (NeurIPS, ICLR, ICML, AAAI)** | `article` + `neurips_2025` (`[preprint]`; remove `[preprint]` for anonymous review) |
-
-## Building on Overleaf or Local TeX Live
-Upload `body.tex`, `references.bib`, and the desired `main*.tex` wrapper to Overleaf (for `main_neurips.tex`, also include the official `neurips_2025.sty` / `neurips_2026.sty` from the conference style kit).
-
-Locally:
+## Building the PDF
 ```bash
-pdflatex main.tex && bibtex main && pdflatex main.tex && pdflatex main.tex
-# or swap main.tex for main_acm.tex / main_ieee.tex / main_neurips.tex
+tectonic main.tex
+# or: pdflatex main.tex && bibtex main && pdflatex main.tex && pdflatex main.tex
 ```
 
 ## Reproducing Artifacts Cited in the Paper
