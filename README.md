@@ -1,8 +1,40 @@
 # Semantic Ontology Foundation (SOF)
 
+> **Published Paper (alphaXiv):** [**A Formal Semantic Kernel for AI Knowledge and Software Factories: Separating Storage, Gated Transitions, Scope, and Learned Interpretation**](https://www.alphaxiv.org/abs/2612.formal-semantic-kernel-ai-factories)  
+> **Authors:** Sai Rishi Gangarapu, Narendra Kanchi (PES University)  
+> **Local PDFs & LaTeX Sources:** [arXiv Preprint (`main.pdf`)](Paper/manuscript/main.pdf) · [ACM (`main_acm.pdf`)](Paper/manuscript/main_acm.pdf) · [IEEE (`main_ieee_standalone.pdf`)](Paper/manuscript/main_ieee_standalone.pdf) · [NeurIPS (`main_neurips.pdf`)](Paper/manuscript/main_neurips.pdf) · [Manuscript README](Paper/manuscript/README.md)
+
 The Semantic Ontology Foundation (SOF) is a mathematical theory of semantic existence.
 
 Its objective is to establish the smallest possible collection of primitive ontological objects and primitive concepts from which every semantic construct can be represented.
+
+---
+
+## Companion Paper, Lean 4 Verification & Reference Implementation
+
+Building on the frozen Volume I monograph below, this repository includes the complete, reproducible artifact stack for our paper on governing **AI Knowledge and Software Factories** with the SOF Minimal Semantic Kernel:
+
+| Directory | Contents | Highlights |
+| :--- | :--- | :--- |
+| [`Paper/`](Paper/) | Multi-venue LaTeX manuscript (`arXiv`, `ACM`, `IEEE`, `NeurIPS`), BibTeX, and distilled kernel specs | Read the paper on [**alphaXiv**](https://www.alphaxiv.org/abs/2612.formal-semantic-kernel-ai-factories) or locally in [`Paper/manuscript/`](Paper/manuscript/) |
+| [`formal_lean/`](formal_lean/) | Machine-checked **Lean 4.36.0** formalization of the minimal SOF semantic kernel | **10 verified safety theorems** (`lake build`: 10/10 jobs passed, **0 `sorry`s**) |
+| [`implementation/`](implementation/) | Python 3.12 reference kernel (`sof_kernel/`), Chapter 8 conformance suite (`tests/`), and benchmark harnesses (`benchmarks/`) | **100.0%** on `BM-1`–`BM-4` (1.50 ms write / 0.33 ms judgment); **92.0%** vs. 52.0% Prompt Safety / 28.0% RAG on 1.02M-doc **`KSF-Bench v2`** (`Qwen2.5-7B-Instruct`); **76.2%** overall (**100%** `SWE-bench Lite`, **90%** `MultiNLI`) across 4 public benchmarks |
+
+### Quick Reproduction
+```bash
+# 1. Machine-check all 10 Lean 4.36.0 theorems
+cd formal_lean && lake build
+
+# 2. Run Chapter 8 mechanical conformance & rejection tests
+PYTHONPATH=implementation pytest -v implementation/tests/test_conformance.py
+
+# 3. Run mechanical kernel & latency benchmarks (BM-1..BM-5)
+PYTHONPATH=implementation python3 implementation/benchmarks/run_benchmarks.py
+```
+
+---
+
+## Technology Independence
 
 SOF is independent of every implementation technology.
 

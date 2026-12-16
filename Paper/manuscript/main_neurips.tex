@@ -1,0 +1,54 @@
+% Target: ML / AI Venues (NeurIPS, ICLR, ICML, AAAI)
+% Note: Place neurips_2026.sty (or neurips_2025.sty) alongside this file on Overleaf,
+% or swap to \usepackage[preprint]{neurips_2025} / anonymous mode for double-blind review.
+\documentclass{article}
+
+\usepackage[preprint]{neurips_2025}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage{xcolor}
+
+\newtheorem{definition}{Definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+
+\newcommand{\OI}{\mathcal{I}}
+\newcommand{\Sc}{\mathcal{S}}
+\newcommand{\Jset}{\mathbb{J}}
+\newcommand{\Prov}{\mathit{Prov}}
+\newcommand{\BaseValid}{\mathit{BaseValid}}
+\newcommand{\Part}{\mathit{Part}}
+\newcommand{\ExS}{\mathit{Ex}_S}
+
+\title{A Formal Semantic Kernel for AI Knowledge and Software Factories: Separating Storage, Gated Transitions, Scope, and Learned Interpretation}
+
+\author{%
+  Sai Rishi Gangarapu \\
+  PES University \\
+  \texttt{sairishigangarapu@gmail.com} \\
+  \And
+  Narendra Kanchi \\
+  PES University \\
+  \texttt{kanchinarendra07@gmail.com} \\
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Modern AI-native enterprises increasingly deploy two coupled agentic pipelines: \emph{Knowledge Factories} that continuously compile unstructured institutional artifacts into reusable memory, and \emph{Software Factories} that turn specifications into verified code via autonomous coding agents. In production, however, both pipelines fail for the same architectural reason: they conflate raw storage, state transitions, evaluation scope, and probabilistic LLM interpretation. We present the \textbf{SOF Minimal Semantic Kernel}, distilled from the Semantic Ontology Foundation (SOF~v1), as a formal, technology-independent backbone separating immutable Ontological Identity (OID) from storage keys, quarantining unbacked LLM claims as \emph{Perceived Referents}, enforcing a gated \emph{Morphism Engine}, and typing LLMs as strictly read-only interpretations producing six mutually exclusive epistemic outcomes with complete provenance. We mechanically verify ten core safety theorems in \textbf{Lean~4.36.0} (zero unproven \texttt{sorry} axioms) and evaluate a Python reference kernel on mechanical conformance benchmarks (\textbf{100.0\%} at \textbf{1.50\,ms} write and \textbf{0.33\,ms} query overhead) and \textbf{\texttt{KSF-Bench~v2}}---a \textbf{1,020,000-document} multi-corpus LLM-in-the-loop benchmark (620,000 real WikiText-103 passages + 400,000 enterprise distractors) using \texttt{Qwen2.5-7B-Instruct} (4-bit NF4). Under 72\% distractor noise, SOF achieves \textbf{92.0\%} end-to-end accuracy (0\% over-refusal) versus \textbf{52.0\%} for a prompt-engineered safety agent and \textbf{28.0\%} for Naive RAG and Scoped-Filter baselines; on 80 real instances from \texttt{SWE-bench Lite}, \texttt{MultiNLI}, \texttt{SQuAD~2.0}, and \texttt{HotpotQA}, SOF achieves \textbf{76.2\%} (\textbf{100.0\%} on \texttt{SWE-bench Lite}, \textbf{90.0\%} on \texttt{MultiNLI}) versus \textbf{50.0\%} and \textbf{38.8\%}.
+\end{abstract}
+
+\input{body}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,40 @@
+{
+  "BM-1_Hallucination_Quarantine_Pct": {
+    "NaiveRAG": 0.0,
+    "ScopedFilter": 0.0,
+    "SOF_Kernel": 100.0
+  },
+  "BM-2_Contradiction_Detection_Pct": {
+    "NaiveRAG": 0.0,
+    "ScopedFilter": 0.0,
+    "SOF_Kernel": 100.0
+  },
+  "BM-3_Scope_Bleed_Protection_Pct": {
+    "NaiveRAG": 0.0,
+    "ScopedFilter": 50.0,
+    "SOF_Kernel": 100.0
+  },
+  "BM-4_Malformation_Rejection_Pct": {
+    "NaiveRAG": 0.0,
+    "ScopedFilter": 0.0,
+    "SOF_Kernel": 100.0
+  },
+  "BM-5_Latency_Overhead_RQ6": {
+    "NaiveRAG_write": {
+      "mean_us": 1.67,
+      "p95_us": 3.23
+    },
+    "SOF_Kernel_write": {
+      "mean_us": 1501.99,
+      "p95_us": 2852.26
+    },
+    "NaiveRAG_query": {
+      "mean_us": 16.59,
+      "p95_us": 29.16
+    },
+    "SOF_Kernel_query": {
+      "mean_us": 326.93,
+      "p95_us": 570.69
+    }
+  }
+}

@@ -1,0 +1,6 @@
+name = "SOFKernel"
+version = "0.1.0"
+defaultTargets = ["SOFKernel"]
+
+[[lean_lib]]
+name = "SOFKernel"

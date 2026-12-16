@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# Lean 4 build artifacts
+formal_lean/.lake/
+
+# Large reproducible benchmark caches & downloaded datasets
+implementation/benchmarks/results/*.sqlite
+implementation/benchmarks/public_data/*.parquet
+
+# LaTeX intermediates
+Paper/manuscript/*.aux
+Paper/manuscript/*.bbl
+Paper/manuscript/*.blg
+Paper/manuscript/*.log
+Paper/manuscript/*.out
+Paper/manuscript/*.toc
+
+# Local scratch reports
+language-check-report.pdf

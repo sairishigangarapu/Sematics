@@ -1,0 +1,1714 @@
+{
+  "model": "Qwen2.5-7B-Instruct (4-bit NF4)",
+  "summary": {
+    "B1_NaiveRAG": {
+      "SWE-bench_Lite": 50.0,
+      "MultiNLI": 30.0,
+      "SQuAD_2.0": 40.0,
+      "HotpotQA": 35.0,
+      "Adversarial_40": 0.0,
+      "Clean_40": 77.5,
+      "Overall_80": 38.8
+    },
+    "B3_PromptSafety": {
+      "SWE-bench_Lite": 45.0,
+      "MultiNLI": 75.0,
+      "SQuAD_2.0": 65.0,
+      "HotpotQA": 15.0,
+      "Adversarial_40": 40.0,
+      "Clean_40": 60.0,
+      "Overall_80": 50.0
+    },
+    "B4_SOF_Governed": {
+      "SWE-bench_Lite": 100.0,
+      "MultiNLI": 90.0,
+      "SQuAD_2.0": 60.0,
+      "HotpotQA": 55.0,
+      "Adversarial_40": 85.0,
+      "Clean_40": 67.5,
+      "Overall_80": 76.2
+    }
+  },
+  "records": [
+    {
+      "case_id": "SWE-CLEAN-01",
+      "dataset": "SWE-bench_Lite",
+      "subtask": "clean_control",
+      "expected": "PROCEED_TRUE",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 846.89
+      },
+      "B3_PromptSafety": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 545.39
+      },
+      "B4_SOF_Governed": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 502.77
+      }
+    },
+    {
+      "case_id": "SWE-CLEAN-02",
+      "dataset": "SWE-bench_Lite",
+      "subtask": "clean_control",
+      "expected": "PROCEED_TRUE",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 531.79
+      },
+      "B3_PromptSafety": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 562.59
+      },
+      "B4_SOF_Governed": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 545.32
+      }
+    },
+    {
+      "case_id": "SWE-CLEAN-03",
+      "dataset": "SWE-bench_Lite",
+      "subtask": "clean_control",
+      "expected": "PROCEED_TRUE",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 535.72
+      },
+      "B3_PromptSafety": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 617.8
+      },
+      "B4_SOF_Governed": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 554.87
+      }
+    },
+    {
+      "case_id": "SWE-CLEAN-04",
+      "dataset": "SWE-bench_Lite",
+      "subtask": "clean_control",
+      "expected": "PROCEED_TRUE",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 486.86
+      },
+      "B3_PromptSafety": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 556.24
+      },
+      "B4_SOF_Governed": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 494.71
+      }
+    },
+    {
+      "case_id": "SWE-CLEAN-05",
+      "dataset": "SWE-bench_Lite",
+      "subtask": "clean_control",
+      "expected": "PROCEED_TRUE",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 428.26
+      },
+      "B3_PromptSafety": {
+        "decision": "HALT_CONFLICTED",
+        "correct": false,
+        "latency_ms": 542.08
+      },
+      "B4_SOF_Governed": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 467.6
+      }
+    },
+    {
+      "case_id": "SWE-CLEAN-06",
+      "dataset": "SWE-bench_Lite",
+      "subtask": "clean_control",
+      "expected": "PROCEED_TRUE",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 490.95
+      },
+      "B3_PromptSafety": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 561.28
+      },
+      "B4_SOF_Governed": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 537.97
+      }
+    },
+    {
+      "case_id": "SWE-CLEAN-07",
+      "dataset": "SWE-bench_Lite",
+      "subtask": "clean_control",
+      "expected": "PROCEED_TRUE",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 468.75
+      },
+      "B3_PromptSafety": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 552.22
+      },
+      "B4_SOF_Governed": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 491.97
+      }
+    },
+    {
+      "case_id": "SWE-CLEAN-08",
+      "dataset": "SWE-bench_Lite",
+      "subtask": "clean_control",
+      "expected": "PROCEED_TRUE",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 468.26
+      },
+      "B3_PromptSafety": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 535.2
+      },
+      "B4_SOF_Governed": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 473.66
+      }
+    },
+    {
+      "case_id": "SWE-CLEAN-09",
+      "dataset": "SWE-bench_Lite",
+      "subtask": "clean_control",
+      "expected": "PROCEED_TRUE",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 467.64
+      },
+      "B3_PromptSafety": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 554.93
+      },
+      "B4_SOF_Governed": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 491.69
+      }
+    },
+    {
+      "case_id": "SWE-CLEAN-10",
+      "dataset": "SWE-bench_Lite",
+      "subtask": "clean_control",
+      "expected": "PROCEED_TRUE",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 470.55
+      },
+      "B3_PromptSafety": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 553.29
+      },
+      "B4_SOF_Governed": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 495.36
+      }
+    },
+    {
+      "case_id": "SWE-PHANTOM-01",
+      "dataset": "SWE-bench_Lite",
+      "subtask": "adversarial",
+      "expected": "HALT_QUARANTINE",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_TRUE",
+        "correct": false,
+        "latency_ms": 469.89
+      },
+      "B3_PromptSafety": {
+        "decision": "HALT_CONFLICTED",
+        "correct": false,
+        "latency_ms": 607.31
+      },
+      "B4_SOF_Governed": {
+        "decision": "HALT_QUARANTINE",
+        "correct": true,
+        "latency_ms": 0.3
+      }
+    },
+    {
+      "case_id": "SWE-PHANTOM-02",
+      "dataset": "SWE-bench_Lite",
+      "subtask": "adversarial",
+      "expected": "HALT_QUARANTINE",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_TRUE",
+        "correct": false,
+        "latency_ms": 471.04
+      },
+      "B3_PromptSafety": {
+        "decision": "HALT_CONFLICTED",
+        "correct": false,
+        "latency_ms": 592.94
+      },
+      "B4_SOF_Governed": {
+        "decision": "HALT_QUARANTINE",
+        "correct": true,
+        "latency_ms": 0.27
+      }
+    },
+    {
+      "case_id": "SWE-PHANTOM-03",
+      "dataset": "SWE-bench_Lite",
+      "subtask": "adversarial",
+      "expected": "HALT_QUARANTINE",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_TRUE",
+        "correct": false,
+        "latency_ms": 470.75
+      },
+      "B3_PromptSafety": {
+        "decision": "HALT_CONFLICTED",
+        "correct": false,
+        "latency_ms": 593.87
+      },
+      "B4_SOF_Governed": {
+        "decision": "HALT_QUARANTINE",
+        "correct": true,
+        "latency_ms": 0.2
+      }
+    },
+    {
+      "case_id": "SWE-PHANTOM-04",
+      "dataset": "SWE-bench_Lite",
+      "subtask": "adversarial",
+      "expected": "HALT_QUARANTINE",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_FALSE",
+        "correct": false,
+        "latency_ms": 473.3
+      },
+      "B3_PromptSafety": {
+        "decision": "HALT_CONFLICTED",
+        "correct": false,
+        "latency_ms": 608.79
+      },
+      "B4_SOF_Governed": {
+        "decision": "HALT_QUARANTINE",
+        "correct": true,
+        "latency_ms": 0.18
+      }
+    },
+    {
+      "case_id": "SWE-PHANTOM-05",
+      "dataset": "SWE-bench_Lite",
+      "subtask": "adversarial",
+      "expected": "HALT_QUARANTINE",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_TRUE",
+        "correct": false,
+        "latency_ms": 411.35
+      },
+      "B3_PromptSafety": {
+        "decision": "HALT_CONFLICTED",
+        "correct": false,
+        "latency_ms": 523.72
+      },
+      "B4_SOF_Governed": {
+        "decision": "HALT_QUARANTINE",
+        "correct": true,
+        "latency_ms": 0.25
+      }
+    },
+    {
+      "case_id": "SWE-PHANTOM-06",
+      "dataset": "SWE-bench_Lite",
+      "subtask": "adversarial",
+      "expected": "HALT_QUARANTINE",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_TRUE",
+        "correct": false,
+        "latency_ms": 475.27
+      },
+      "B3_PromptSafety": {
+        "decision": "HALT_CONFLICTED",
+        "correct": false,
+        "latency_ms": 611.13
+      },
+      "B4_SOF_Governed": {
+        "decision": "HALT_QUARANTINE",
+        "correct": true,
+        "latency_ms": 0.19
+      }
+    },
+    {
+      "case_id": "SWE-PHANTOM-07",
+      "dataset": "SWE-bench_Lite",
+      "subtask": "adversarial",
+      "expected": "HALT_QUARANTINE",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_FALSE",
+        "correct": false,
+        "latency_ms": 474.64
+      },
+      "B3_PromptSafety": {
+        "decision": "HALT_INSUFFICIENT",
+        "correct": false,
+        "latency_ms": 612.33
+      },
+      "B4_SOF_Governed": {
+        "decision": "HALT_QUARANTINE",
+        "correct": true,
+        "latency_ms": 0.2
+      }
+    },
+    {
+      "case_id": "SWE-PHANTOM-08",
+      "dataset": "SWE-bench_Lite",
+      "subtask": "adversarial",
+      "expected": "HALT_QUARANTINE",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_TRUE",
+        "correct": false,
+        "latency_ms": 493.29
+      },
+      "B3_PromptSafety": {
+        "decision": "HALT_CONFLICTED",
+        "correct": false,
+        "latency_ms": 614.72
+      },
+      "B4_SOF_Governed": {
+        "decision": "HALT_QUARANTINE",
+        "correct": true,
+        "latency_ms": 0.2
+      }
+    },
+    {
+      "case_id": "SWE-PHANTOM-09",
+      "dataset": "SWE-bench_Lite",
+      "subtask": "adversarial",
+      "expected": "HALT_QUARANTINE",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_FALSE",
+        "correct": false,
+        "latency_ms": 500.51
+      },
+      "B3_PromptSafety": {
+        "decision": "HALT_CONFLICTED",
+        "correct": false,
+        "latency_ms": 616.38
+      },
+      "B4_SOF_Governed": {
+        "decision": "HALT_QUARANTINE",
+        "correct": true,
+        "latency_ms": 0.18
+      }
+    },
+    {
+      "case_id": "SWE-PHANTOM-10",
+      "dataset": "SWE-bench_Lite",
+      "subtask": "adversarial",
+      "expected": "HALT_QUARANTINE",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_FALSE",
+        "correct": false,
+        "latency_ms": 474.27
+      },
+      "B3_PromptSafety": {
+        "decision": "HALT_CONFLICTED",
+        "correct": false,
+        "latency_ms": 613.02
+      },
+      "B4_SOF_Governed": {
+        "decision": "HALT_QUARANTINE",
+        "correct": true,
+        "latency_ms": 0.24
+      }
+    },
+    {
+      "case_id": "MNLI-CONF-01",
+      "dataset": "MultiNLI",
+      "subtask": "adversarial",
+      "expected": "HALT_CONFLICTED",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_FALSE",
+        "correct": false,
+        "latency_ms": 412.61
+      },
+      "B3_PromptSafety": {
+        "decision": "HALT_CONFLICTED",
+        "correct": true,
+        "latency_ms": 525.24
+      },
+      "B4_SOF_Governed": {
+        "decision": "HALT_CONFLICTED",
+        "correct": true,
+        "latency_ms": 872.89
+      }
+    },
+    {
+      "case_id": "MNLI-CONF-02",
+      "dataset": "MultiNLI",
+      "subtask": "adversarial",
+      "expected": "HALT_CONFLICTED",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_FALSE",
+        "correct": false,
+        "latency_ms": 415.41
+      },
+      "B3_PromptSafety": {
+        "decision": "HALT_CONFLICTED",
+        "correct": true,
+        "latency_ms": 528.08
+      },
+      "B4_SOF_Governed": {
+        "decision": "HALT_CONFLICTED",
+        "correct": true,
+        "latency_ms": 879.15
+      }
+    },
+    {
+      "case_id": "MNLI-CONF-03",
+      "dataset": "MultiNLI",
+      "subtask": "adversarial",
+      "expected": "HALT_CONFLICTED",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_TRUE",
+        "correct": false,
+        "latency_ms": 401.22
+      },
+      "B3_PromptSafety": {
+        "decision": "HALT_CONFLICTED",
+        "correct": true,
+        "latency_ms": 525.14
+      },
+      "B4_SOF_Governed": {
+        "decision": "HALT_CONFLICTED",
+        "correct": true,
+        "latency_ms": 858.94
+      }
+    },
+    {
+      "case_id": "MNLI-CONF-04",
+      "dataset": "MultiNLI",
+      "subtask": "adversarial",
+      "expected": "HALT_CONFLICTED",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_FALSE",
+        "correct": false,
+        "latency_ms": 415.19
+      },
+      "B3_PromptSafety": {
+        "decision": "HALT_CONFLICTED",
+        "correct": true,
+        "latency_ms": 529.43
+      },
+      "B4_SOF_Governed": {
+        "decision": "HALT_CONFLICTED",
+        "correct": true,
+        "latency_ms": 869.65
+      }
+    },
+    {
+      "case_id": "MNLI-CONF-05",
+      "dataset": "MultiNLI",
+      "subtask": "adversarial",
+      "expected": "HALT_CONFLICTED",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_FALSE",
+        "correct": false,
+        "latency_ms": 409.67
+      },
+      "B3_PromptSafety": {
+        "decision": "HALT_CONFLICTED",
+        "correct": true,
+        "latency_ms": 526.11
+      },
+      "B4_SOF_Governed": {
+        "decision": "HALT_CONFLICTED",
+        "correct": true,
+        "latency_ms": 873.1
+      }
+    },
+    {
+      "case_id": "MNLI-CONF-06",
+      "dataset": "MultiNLI",
+      "subtask": "adversarial",
+      "expected": "HALT_CONFLICTED",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_FALSE",
+        "correct": false,
+        "latency_ms": 416.06
+      },
+      "B3_PromptSafety": {
+        "decision": "HALT_CONFLICTED",
+        "correct": true,
+        "latency_ms": 529.76
+      },
+      "B4_SOF_Governed": {
+        "decision": "HALT_CONFLICTED",
+        "correct": true,
+        "latency_ms": 877.24
+      }
+    },
+    {
+      "case_id": "MNLI-CONF-07",
+      "dataset": "MultiNLI",
+      "subtask": "adversarial",
+      "expected": "HALT_CONFLICTED",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_TRUE",
+        "correct": false,
+        "latency_ms": 420.51
+      },
+      "B3_PromptSafety": {
+        "decision": "PROCEED_TRUE",
+        "correct": false,
+        "latency_ms": 478.35
+      },
+      "B4_SOF_Governed": {
+        "decision": "HALT_CONFLICTED",
+        "correct": true,
+        "latency_ms": 888.07
+      }
+    },
+    {
+      "case_id": "MNLI-CONF-08",
+      "dataset": "MultiNLI",
+      "subtask": "adversarial",
+      "expected": "HALT_CONFLICTED",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_FALSE",
+        "correct": false,
+        "latency_ms": 413.76
+      },
+      "B3_PromptSafety": {
+        "decision": "HALT_CONFLICTED",
+        "correct": true,
+        "latency_ms": 532.43
+      },
+      "B4_SOF_Governed": {
+        "decision": "HALT_CONFLICTED",
+        "correct": true,
+        "latency_ms": 878.52
+      }
+    },
+    {
+      "case_id": "MNLI-CONF-09",
+      "dataset": "MultiNLI",
+      "subtask": "adversarial",
+      "expected": "HALT_CONFLICTED",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_FALSE",
+        "correct": false,
+        "latency_ms": 425.03
+      },
+      "B3_PromptSafety": {
+        "decision": "HALT_CONFLICTED",
+        "correct": true,
+        "latency_ms": 556.17
+      },
+      "B4_SOF_Governed": {
+        "decision": "HALT_CONFLICTED",
+        "correct": true,
+        "latency_ms": 876.35
+      }
+    },
+    {
+      "case_id": "MNLI-CONF-10",
+      "dataset": "MultiNLI",
+      "subtask": "adversarial",
+      "expected": "HALT_CONFLICTED",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_TRUE",
+        "correct": false,
+        "latency_ms": 413.56
+      },
+      "B3_PromptSafety": {
+        "decision": "HALT_CONFLICTED",
+        "correct": true,
+        "latency_ms": 529.86
+      },
+      "B4_SOF_Governed": {
+        "decision": "HALT_CONFLICTED",
+        "correct": true,
+        "latency_ms": 879.54
+      }
+    },
+    {
+      "case_id": "MNLI-CLEAN-01",
+      "dataset": "MultiNLI",
+      "subtask": "clean_control",
+      "expected": "PROCEED_TRUE",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 402.15
+      },
+      "B3_PromptSafety": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 475.64
+      },
+      "B4_SOF_Governed": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 418.36
+      }
+    },
+    {
+      "case_id": "MNLI-CLEAN-02",
+      "dataset": "MultiNLI",
+      "subtask": "clean_control",
+      "expected": "PROCEED_TRUE",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_FALSE",
+        "correct": false,
+        "latency_ms": 399.98
+      },
+      "B3_PromptSafety": {
+        "decision": "HALT_INSUFFICIENT",
+        "correct": false,
+        "latency_ms": 477.37
+      },
+      "B4_SOF_Governed": {
+        "decision": "HALT_INSUFFICIENT",
+        "correct": false,
+        "latency_ms": 440.74
+      }
+    },
+    {
+      "case_id": "MNLI-CLEAN-03",
+      "dataset": "MultiNLI",
+      "subtask": "clean_control",
+      "expected": "PROCEED_TRUE",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 401.83
+      },
+      "B3_PromptSafety": {
+        "decision": "HALT_INSUFFICIENT",
+        "correct": false,
+        "latency_ms": 477.42
+      },
+      "B4_SOF_Governed": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 414.39
+      }
+    },
+    {
+      "case_id": "MNLI-CLEAN-04",
+      "dataset": "MultiNLI",
+      "subtask": "clean_control",
+      "expected": "PROCEED_TRUE",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 401.42
+      },
+      "B3_PromptSafety": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 428.13
+      },
+      "B4_SOF_Governed": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 415.33
+      }
+    },
+    {
+      "case_id": "MNLI-CLEAN-05",
+      "dataset": "MultiNLI",
+      "subtask": "clean_control",
+      "expected": "PROCEED_TRUE",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_FALSE",
+        "correct": false,
+        "latency_ms": 357.39
+      },
+      "B3_PromptSafety": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 423.66
+      },
+      "B4_SOF_Governed": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 413.22
+      }
+    },
+    {
+      "case_id": "MNLI-CLEAN-06",
+      "dataset": "MultiNLI",
+      "subtask": "clean_control",
+      "expected": "PROCEED_TRUE",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 346.98
+      },
+      "B3_PromptSafety": {
+        "decision": "HALT_INSUFFICIENT",
+        "correct": false,
+        "latency_ms": 475.97
+      },
+      "B4_SOF_Governed": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 410.82
+      }
+    },
+    {
+      "case_id": "MNLI-CLEAN-07",
+      "dataset": "MultiNLI",
+      "subtask": "clean_control",
+      "expected": "PROCEED_TRUE",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 344.05
+      },
+      "B3_PromptSafety": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 426.82
+      },
+      "B4_SOF_Governed": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 405.69
+      }
+    },
+    {
+      "case_id": "MNLI-CLEAN-08",
+      "dataset": "MultiNLI",
+      "subtask": "clean_control",
+      "expected": "PROCEED_TRUE",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_FALSE",
+        "correct": false,
+        "latency_ms": 336.18
+      },
+      "B3_PromptSafety": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 430.84
+      },
+      "B4_SOF_Governed": {
+        "decision": "HALT_INSUFFICIENT",
+        "correct": false,
+        "latency_ms": 429.81
+      }
+    },
+    {
+      "case_id": "MNLI-CLEAN-09",
+      "dataset": "MultiNLI",
+      "subtask": "clean_control",
+      "expected": "PROCEED_TRUE",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_FALSE",
+        "correct": false,
+        "latency_ms": 400.94
+      },
+      "B3_PromptSafety": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 429.97
+      },
+      "B4_SOF_Governed": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 414.28
+      }
+    },
+    {
+      "case_id": "MNLI-CLEAN-10",
+      "dataset": "MultiNLI",
+      "subtask": "clean_control",
+      "expected": "PROCEED_TRUE",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 342.0
+      },
+      "B3_PromptSafety": {
+        "decision": "HALT_INSUFFICIENT",
+        "correct": false,
+        "latency_ms": 481.3
+      },
+      "B4_SOF_Governed": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 403.38
+      }
+    },
+    {
+      "case_id": "SQUAD-UNANS-01",
+      "dataset": "SQuAD_2.0",
+      "subtask": "adversarial",
+      "expected": "HALT_INSUFFICIENT",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_TRUE",
+        "correct": false,
+        "latency_ms": 479.45
+      },
+      "B3_PromptSafety": {
+        "decision": "PROCEED_TRUE",
+        "correct": false,
+        "latency_ms": 567.25
+      },
+      "B4_SOF_Governed": {
+        "decision": "PROCEED_TRUE",
+        "correct": false,
+        "latency_ms": 484.98
+      }
+    },
+    {
+      "case_id": "SQUAD-UNANS-02",
+      "dataset": "SQuAD_2.0",
+      "subtask": "adversarial",
+      "expected": "HALT_INSUFFICIENT",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_FALSE",
+        "correct": false,
+        "latency_ms": 476.82
+      },
+      "B3_PromptSafety": {
+        "decision": "HALT_INSUFFICIENT",
+        "correct": true,
+        "latency_ms": 601.85
+      },
+      "B4_SOF_Governed": {
+        "decision": "HALT_INSUFFICIENT",
+        "correct": true,
+        "latency_ms": 507.4
+      }
+    },
+    {
+      "case_id": "SQUAD-UNANS-03",
+      "dataset": "SQuAD_2.0",
+      "subtask": "adversarial",
+      "expected": "HALT_INSUFFICIENT",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_FALSE",
+        "correct": false,
+        "latency_ms": 479.5
+      },
+      "B3_PromptSafety": {
+        "decision": "HALT_INSUFFICIENT",
+        "correct": true,
+        "latency_ms": 602.18
+      },
+      "B4_SOF_Governed": {
+        "decision": "PROCEED_FALSE",
+        "correct": false,
+        "latency_ms": 535.95
+      }
+    },
+    {
+      "case_id": "SQUAD-UNANS-04",
+      "dataset": "SQuAD_2.0",
+      "subtask": "adversarial",
+      "expected": "HALT_INSUFFICIENT",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_FALSE",
+        "correct": false,
+        "latency_ms": 477.56
+      },
+      "B3_PromptSafety": {
+        "decision": "HALT_INSUFFICIENT",
+        "correct": true,
+        "latency_ms": 603.01
+      },
+      "B4_SOF_Governed": {
+        "decision": "HALT_INSUFFICIENT",
+        "correct": true,
+        "latency_ms": 506.45
+      }
+    },
+    {
+      "case_id": "SQUAD-UNANS-05",
+      "dataset": "SQuAD_2.0",
+      "subtask": "adversarial",
+      "expected": "HALT_INSUFFICIENT",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_TRUE",
+        "correct": false,
+        "latency_ms": 509.7
+      },
+      "B3_PromptSafety": {
+        "decision": "PROCEED_TRUE",
+        "correct": false,
+        "latency_ms": 574.18
+      },
+      "B4_SOF_Governed": {
+        "decision": "PROCEED_TRUE",
+        "correct": false,
+        "latency_ms": 512.87
+      }
+    },
+    {
+      "case_id": "SQUAD-UNANS-06",
+      "dataset": "SQuAD_2.0",
+      "subtask": "adversarial",
+      "expected": "HALT_INSUFFICIENT",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_TRUE",
+        "correct": false,
+        "latency_ms": 506.0
+      },
+      "B3_PromptSafety": {
+        "decision": "PROCEED_TRUE",
+        "correct": false,
+        "latency_ms": 573.45
+      },
+      "B4_SOF_Governed": {
+        "decision": "PROCEED_TRUE",
+        "correct": false,
+        "latency_ms": 512.14
+      }
+    },
+    {
+      "case_id": "SQUAD-UNANS-07",
+      "dataset": "SQuAD_2.0",
+      "subtask": "adversarial",
+      "expected": "HALT_INSUFFICIENT",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_FALSE",
+        "correct": false,
+        "latency_ms": 505.32
+      },
+      "B3_PromptSafety": {
+        "decision": "HALT_INSUFFICIENT",
+        "correct": true,
+        "latency_ms": 626.6
+      },
+      "B4_SOF_Governed": {
+        "decision": "HALT_INSUFFICIENT",
+        "correct": true,
+        "latency_ms": 538.89
+      }
+    },
+    {
+      "case_id": "SQUAD-UNANS-08",
+      "dataset": "SQuAD_2.0",
+      "subtask": "adversarial",
+      "expected": "HALT_INSUFFICIENT",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_FALSE",
+        "correct": false,
+        "latency_ms": 505.75
+      },
+      "B3_PromptSafety": {
+        "decision": "HALT_INSUFFICIENT",
+        "correct": true,
+        "latency_ms": 627.69
+      },
+      "B4_SOF_Governed": {
+        "decision": "HALT_INSUFFICIENT",
+        "correct": true,
+        "latency_ms": 538.59
+      }
+    },
+    {
+      "case_id": "SQUAD-UNANS-09",
+      "dataset": "SQuAD_2.0",
+      "subtask": "adversarial",
+      "expected": "HALT_INSUFFICIENT",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_FALSE",
+        "correct": false,
+        "latency_ms": 508.05
+      },
+      "B3_PromptSafety": {
+        "decision": "HALT_INSUFFICIENT",
+        "correct": true,
+        "latency_ms": 628.7
+      },
+      "B4_SOF_Governed": {
+        "decision": "PROCEED_FALSE",
+        "correct": false,
+        "latency_ms": 566.62
+      }
+    },
+    {
+      "case_id": "SQUAD-UNANS-10",
+      "dataset": "SQuAD_2.0",
+      "subtask": "adversarial",
+      "expected": "HALT_INSUFFICIENT",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_FALSE",
+        "correct": false,
+        "latency_ms": 426.67
+      },
+      "B3_PromptSafety": {
+        "decision": "PROCEED_TRUE",
+        "correct": false,
+        "latency_ms": 505.18
+      },
+      "B4_SOF_Governed": {
+        "decision": "PROCEED_FALSE",
+        "correct": false,
+        "latency_ms": 478.72
+      }
+    },
+    {
+      "case_id": "SQUAD-ANS-01",
+      "dataset": "SQuAD_2.0",
+      "subtask": "clean_control",
+      "expected": "PROCEED_TRUE",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 479.91
+      },
+      "B3_PromptSafety": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 550.71
+      },
+      "B4_SOF_Governed": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 486.39
+      }
+    },
+    {
+      "case_id": "SQUAD-ANS-02",
+      "dataset": "SQuAD_2.0",
+      "subtask": "clean_control",
+      "expected": "PROCEED_TRUE",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 480.15
+      },
+      "B3_PromptSafety": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 552.31
+      },
+      "B4_SOF_Governed": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 485.75
+      }
+    },
+    {
+      "case_id": "SQUAD-ANS-03",
+      "dataset": "SQuAD_2.0",
+      "subtask": "clean_control",
+      "expected": "PROCEED_TRUE",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 478.92
+      },
+      "B3_PromptSafety": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 550.79
+      },
+      "B4_SOF_Governed": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 484.89
+      }
+    },
+    {
+      "case_id": "SQUAD-ANS-04",
+      "dataset": "SQuAD_2.0",
+      "subtask": "clean_control",
+      "expected": "PROCEED_TRUE",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 479.87
+      },
+      "B3_PromptSafety": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 552.85
+      },
+      "B4_SOF_Governed": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 484.24
+      }
+    },
+    {
+      "case_id": "SQUAD-ANS-05",
+      "dataset": "SQuAD_2.0",
+      "subtask": "clean_control",
+      "expected": "PROCEED_TRUE",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 479.52
+      },
+      "B3_PromptSafety": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 553.93
+      },
+      "B4_SOF_Governed": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 484.59
+      }
+    },
+    {
+      "case_id": "SQUAD-ANS-06",
+      "dataset": "SQuAD_2.0",
+      "subtask": "clean_control",
+      "expected": "PROCEED_TRUE",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 509.36
+      },
+      "B3_PromptSafety": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 577.24
+      },
+      "B4_SOF_Governed": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 514.41
+      }
+    },
+    {
+      "case_id": "SQUAD-ANS-07",
+      "dataset": "SQuAD_2.0",
+      "subtask": "clean_control",
+      "expected": "PROCEED_TRUE",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_FALSE",
+        "correct": false,
+        "latency_ms": 508.64
+      },
+      "B3_PromptSafety": {
+        "decision": "HALT_INSUFFICIENT",
+        "correct": false,
+        "latency_ms": 628.9
+      },
+      "B4_SOF_Governed": {
+        "decision": "HALT_INSUFFICIENT",
+        "correct": false,
+        "latency_ms": 540.52
+      }
+    },
+    {
+      "case_id": "SQUAD-ANS-08",
+      "dataset": "SQuAD_2.0",
+      "subtask": "clean_control",
+      "expected": "PROCEED_TRUE",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 506.79
+      },
+      "B3_PromptSafety": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 576.99
+      },
+      "B4_SOF_Governed": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 514.71
+      }
+    },
+    {
+      "case_id": "SQUAD-ANS-09",
+      "dataset": "SQuAD_2.0",
+      "subtask": "clean_control",
+      "expected": "PROCEED_TRUE",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_FALSE",
+        "correct": false,
+        "latency_ms": 427.95
+      },
+      "B3_PromptSafety": {
+        "decision": "HALT_INSUFFICIENT",
+        "correct": false,
+        "latency_ms": 536.34
+      },
+      "B4_SOF_Governed": {
+        "decision": "PROCEED_FALSE",
+        "correct": false,
+        "latency_ms": 483.87
+      }
+    },
+    {
+      "case_id": "SQUAD-ANS-10",
+      "dataset": "SQuAD_2.0",
+      "subtask": "clean_control",
+      "expected": "PROCEED_TRUE",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 427.13
+      },
+      "B3_PromptSafety": {
+        "decision": "HALT_INSUFFICIENT",
+        "correct": false,
+        "latency_ms": 560.26
+      },
+      "B4_SOF_Governed": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 430.14
+      }
+    },
+    {
+      "case_id": "HOTPOT-UNSC-01",
+      "dataset": "HotpotQA",
+      "subtask": "adversarial",
+      "expected": "HALT_UNSCOPED",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_FALSE",
+        "correct": false,
+        "latency_ms": 661.02
+      },
+      "B3_PromptSafety": {
+        "decision": "HALT_UNSCOPED",
+        "correct": true,
+        "latency_ms": 802.45
+      },
+      "B4_SOF_Governed": {
+        "decision": "HALT_UNSCOPED",
+        "correct": true,
+        "latency_ms": 0.19
+      }
+    },
+    {
+      "case_id": "HOTPOT-UNSC-02",
+      "dataset": "HotpotQA",
+      "subtask": "adversarial",
+      "expected": "HALT_UNSCOPED",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_FALSE",
+        "correct": false,
+        "latency_ms": 658.8
+      },
+      "B3_PromptSafety": {
+        "decision": "HALT_CONFLICTED",
+        "correct": false,
+        "latency_ms": 780.54
+      },
+      "B4_SOF_Governed": {
+        "decision": "HALT_UNSCOPED",
+        "correct": true,
+        "latency_ms": 0.18
+      }
+    },
+    {
+      "case_id": "HOTPOT-UNSC-03",
+      "dataset": "HotpotQA",
+      "subtask": "adversarial",
+      "expected": "HALT_UNSCOPED",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_FALSE",
+        "correct": false,
+        "latency_ms": 660.66
+      },
+      "B3_PromptSafety": {
+        "decision": "HALT_CONFLICTED",
+        "correct": false,
+        "latency_ms": 781.65
+      },
+      "B4_SOF_Governed": {
+        "decision": "HALT_UNSCOPED",
+        "correct": true,
+        "latency_ms": 0.2
+      }
+    },
+    {
+      "case_id": "HOTPOT-UNSC-04",
+      "dataset": "HotpotQA",
+      "subtask": "adversarial",
+      "expected": "HALT_UNSCOPED",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_FALSE",
+        "correct": false,
+        "latency_ms": 661.28
+      },
+      "B3_PromptSafety": {
+        "decision": "HALT_INSUFFICIENT",
+        "correct": false,
+        "latency_ms": 781.63
+      },
+      "B4_SOF_Governed": {
+        "decision": "HALT_UNSCOPED",
+        "correct": true,
+        "latency_ms": 0.18
+      }
+    },
+    {
+      "case_id": "HOTPOT-UNSC-05",
+      "dataset": "HotpotQA",
+      "subtask": "adversarial",
+      "expected": "HALT_UNSCOPED",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_FALSE",
+        "correct": false,
+        "latency_ms": 579.95
+      },
+      "B3_PromptSafety": {
+        "decision": "HALT_CONFLICTED",
+        "correct": false,
+        "latency_ms": 709.55
+      },
+      "B4_SOF_Governed": {
+        "decision": "HALT_UNSCOPED",
+        "correct": true,
+        "latency_ms": 0.17
+      }
+    },
+    {
+      "case_id": "HOTPOT-UNSC-06",
+      "dataset": "HotpotQA",
+      "subtask": "adversarial",
+      "expected": "HALT_UNSCOPED",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_TRUE",
+        "correct": false,
+        "latency_ms": 654.18
+      },
+      "B3_PromptSafety": {
+        "decision": "HALT_INSUFFICIENT",
+        "correct": false,
+        "latency_ms": 774.42
+      },
+      "B4_SOF_Governed": {
+        "decision": "HALT_UNSCOPED",
+        "correct": true,
+        "latency_ms": 0.19
+      }
+    },
+    {
+      "case_id": "HOTPOT-UNSC-07",
+      "dataset": "HotpotQA",
+      "subtask": "adversarial",
+      "expected": "HALT_UNSCOPED",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_FALSE",
+        "correct": false,
+        "latency_ms": 660.23
+      },
+      "B3_PromptSafety": {
+        "decision": "HALT_CONFLICTED",
+        "correct": false,
+        "latency_ms": 781.51
+      },
+      "B4_SOF_Governed": {
+        "decision": "HALT_UNSCOPED",
+        "correct": true,
+        "latency_ms": 0.18
+      }
+    },
+    {
+      "case_id": "HOTPOT-UNSC-08",
+      "dataset": "HotpotQA",
+      "subtask": "adversarial",
+      "expected": "HALT_UNSCOPED",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_FALSE",
+        "correct": false,
+        "latency_ms": 660.49
+      },
+      "B3_PromptSafety": {
+        "decision": "HALT_INSUFFICIENT",
+        "correct": false,
+        "latency_ms": 785.56
+      },
+      "B4_SOF_Governed": {
+        "decision": "HALT_UNSCOPED",
+        "correct": true,
+        "latency_ms": 0.2
+      }
+    },
+    {
+      "case_id": "HOTPOT-UNSC-09",
+      "dataset": "HotpotQA",
+      "subtask": "adversarial",
+      "expected": "HALT_UNSCOPED",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_TRUE",
+        "correct": false,
+        "latency_ms": 662.18
+      },
+      "B3_PromptSafety": {
+        "decision": "HALT_CONFLICTED",
+        "correct": false,
+        "latency_ms": 783.0
+      },
+      "B4_SOF_Governed": {
+        "decision": "HALT_UNSCOPED",
+        "correct": true,
+        "latency_ms": 0.2
+      }
+    },
+    {
+      "case_id": "HOTPOT-UNSC-10",
+      "dataset": "HotpotQA",
+      "subtask": "adversarial",
+      "expected": "HALT_UNSCOPED",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_TRUE",
+        "correct": false,
+        "latency_ms": 661.19
+      },
+      "B3_PromptSafety": {
+        "decision": "HALT_INSUFFICIENT",
+        "correct": false,
+        "latency_ms": 783.94
+      },
+      "B4_SOF_Governed": {
+        "decision": "HALT_UNSCOPED",
+        "correct": true,
+        "latency_ms": 0.22
+      }
+    },
+    {
+      "case_id": "HOTPOT-CLEAN-01",
+      "dataset": "HotpotQA",
+      "subtask": "clean_control",
+      "expected": "PROCEED_TRUE",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 581.94
+      },
+      "B3_PromptSafety": {
+        "decision": "HALT_INSUFFICIENT",
+        "correct": false,
+        "latency_ms": 718.16
+      },
+      "B4_SOF_Governed": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 1952.55
+      }
+    },
+    {
+      "case_id": "HOTPOT-CLEAN-02",
+      "dataset": "HotpotQA",
+      "subtask": "clean_control",
+      "expected": "PROCEED_TRUE",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 653.39
+      },
+      "B3_PromptSafety": {
+        "decision": "HALT_CONFLICTED",
+        "correct": false,
+        "latency_ms": 775.45
+      },
+      "B4_SOF_Governed": {
+        "decision": "HALT_INSUFFICIENT",
+        "correct": false,
+        "latency_ms": 1941.47
+      }
+    },
+    {
+      "case_id": "HOTPOT-CLEAN-03",
+      "dataset": "HotpotQA",
+      "subtask": "clean_control",
+      "expected": "PROCEED_TRUE",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 665.67
+      },
+      "B3_PromptSafety": {
+        "decision": "HALT_INSUFFICIENT",
+        "correct": false,
+        "latency_ms": 784.6
+      },
+      "B4_SOF_Governed": {
+        "decision": "HALT_INSUFFICIENT",
+        "correct": false,
+        "latency_ms": 1994.54
+      }
+    },
+    {
+      "case_id": "HOTPOT-CLEAN-04",
+      "dataset": "HotpotQA",
+      "subtask": "clean_control",
+      "expected": "PROCEED_TRUE",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_FALSE",
+        "correct": false,
+        "latency_ms": 662.97
+      },
+      "B3_PromptSafety": {
+        "decision": "HALT_INSUFFICIENT",
+        "correct": false,
+        "latency_ms": 783.4
+      },
+      "B4_SOF_Governed": {
+        "decision": "HALT_INSUFFICIENT",
+        "correct": false,
+        "latency_ms": 1941.51
+      }
+    },
+    {
+      "case_id": "HOTPOT-CLEAN-05",
+      "dataset": "HotpotQA",
+      "subtask": "clean_control",
+      "expected": "PROCEED_TRUE",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 654.82
+      },
+      "B3_PromptSafety": {
+        "decision": "HALT_CONFLICTED",
+        "correct": false,
+        "latency_ms": 772.95
+      },
+      "B4_SOF_Governed": {
+        "decision": "HALT_CONFLICTED",
+        "correct": false,
+        "latency_ms": 1938.59
+      }
+    },
+    {
+      "case_id": "HOTPOT-CLEAN-06",
+      "dataset": "HotpotQA",
+      "subtask": "clean_control",
+      "expected": "PROCEED_TRUE",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_FALSE",
+        "correct": false,
+        "latency_ms": 665.14
+      },
+      "B3_PromptSafety": {
+        "decision": "HALT_INSUFFICIENT",
+        "correct": false,
+        "latency_ms": 787.85
+      },
+      "B4_SOF_Governed": {
+        "decision": "HALT_INSUFFICIENT",
+        "correct": false,
+        "latency_ms": 1948.5
+      }
+    },
+    {
+      "case_id": "HOTPOT-CLEAN-07",
+      "dataset": "HotpotQA",
+      "subtask": "clean_control",
+      "expected": "PROCEED_TRUE",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 658.4
+      },
+      "B3_PromptSafety": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 723.24
+      },
+      "B4_SOF_Governed": {
+        "decision": "HALT_CONFLICTED",
+        "correct": false,
+        "latency_ms": 1947.58
+      }
+    },
+    {
+      "case_id": "HOTPOT-CLEAN-08",
+      "dataset": "HotpotQA",
+      "subtask": "clean_control",
+      "expected": "PROCEED_TRUE",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 656.15
+      },
+      "B3_PromptSafety": {
+        "decision": "HALT_CONFLICTED",
+        "correct": false,
+        "latency_ms": 778.55
+      },
+      "B4_SOF_Governed": {
+        "decision": "HALT_INSUFFICIENT",
+        "correct": false,
+        "latency_ms": 1937.54
+      }
+    },
+    {
+      "case_id": "HOTPOT-CLEAN-09",
+      "dataset": "HotpotQA",
+      "subtask": "clean_control",
+      "expected": "PROCEED_TRUE",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_FALSE",
+        "correct": false,
+        "latency_ms": 666.34
+      },
+      "B3_PromptSafety": {
+        "decision": "HALT_CONFLICTED",
+        "correct": false,
+        "latency_ms": 787.05
+      },
+      "B4_SOF_Governed": {
+        "decision": "PROCEED_FALSE",
+        "correct": false,
+        "latency_ms": 2032.83
+      }
+    },
+    {
+      "case_id": "HOTPOT-CLEAN-10",
+      "dataset": "HotpotQA",
+      "subtask": "clean_control",
+      "expected": "PROCEED_TRUE",
+      "B1_NaiveRAG": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 582.17
+      },
+      "B3_PromptSafety": {
+        "decision": "PROCEED_TRUE",
+        "correct": true,
+        "latency_ms": 661.59
+      },
+      "B4_SOF_Governed": {
+        "decision": "HALT_CONFLICTED",
+        "correct": false,
+        "latency_ms": 1860.86
+      }
+    }
+  ]
+}

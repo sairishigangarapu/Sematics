@@ -1,0 +1,63 @@
+% Target: arXiv / General Technical Report Preprint
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage{xcolor}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{definition}{Definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+
+\newcommand{\OI}{\mathcal{I}}
+\newcommand{\Sc}{\mathcal{S}}
+\newcommand{\Jset}{\mathbb{J}}
+\newcommand{\Prov}{\mathit{Prov}}
+\newcommand{\BaseValid}{\mathit{BaseValid}}
+\newcommand{\Part}{\mathit{Part}}
+\newcommand{\ExS}{\mathit{Ex}_S}
+
+\title{\textbf{A Formal Semantic Kernel for AI Knowledge and Software Factories:\\Separating Storage, Gated Transitions, Scope, and Learned Interpretation}}
+
+\author{
+  Sai Rishi Gangarapu\\
+  PES University\\
+  \texttt{sairishigangarapu@gmail.com}
+  \and
+  Narendra Kanchi\\
+  PES University\\
+  \texttt{kanchinarendra07@gmail.com}
+}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Modern AI-native enterprises increasingly deploy two coupled agentic pipelines: \emph{Knowledge Factories} that continuously compile unstructured institutional artifacts into reusable memory, and \emph{Software Factories} that turn specifications into verified code via autonomous coding agents. In production, however, both pipelines fail for the same architectural reason: they conflate raw storage, state transitions, evaluation scope, and probabilistic LLM interpretation. As a result, hallucinated entities leak into canonical memory, contradictory policies are silently smoothed over, staging rules bleed into production, and agents perform ungated state mutations.
+
+We present the \textbf{SOF Minimal Semantic Kernel}, distilled from the Semantic Ontology Foundation (SOF v1), as a formal, technology-independent backbone for Knowledge and Software Factories. Built on just two primitive objects (\emph{Entities} and typed $n$-ary \emph{Bindings}) and four primitive concepts (\emph{Ontological Identity}, \emph{Scope}, \emph{Morphism}, and read-only \emph{Interpretation}), SOF enforces four hard architectural boundaries: (1) strict separation of immutable Ontological Identity (OID) from database primary keys and mutable application handles; (2) quarantine of unbacked LLM claims as \emph{Perceived Referents} outside the entity universe; (3) a gated \emph{Morphism Engine} that rejects any ungated or structurally malformed state mutation; and (4) a strictly non-mutative, typed interpretation layer $\Phi$ producing one of six mutually exclusive epistemic outcomes ($\mathrm{TRUE}$, $\mathrm{FALSE}$, $\mathrm{UNKNOWN}$, $\mathrm{INSUFFICIENT}$, $\mathrm{CONFLICTED}$, $\mathrm{UNSCOPED}$) with complete provenance.
+
+We mechanically verify ten core safety theorems in \textbf{Lean~4.36.0} with zero unproven \texttt{sorry} axioms, and evaluate a Python reference kernel on both mechanical conformance benchmarks (\textbf{100.0\%} across \texttt{BM-1}--\texttt{BM-4} at \textbf{1.50\,ms} write and \textbf{0.33\,ms} query overhead) and \textbf{\texttt{KSF-Bench~v2}}---a \textbf{1,020,000-document} multi-corpus LLM-in-the-loop benchmark (620,000 real WikiText-103 passages + 400,000 enterprise distractors) using \texttt{Qwen2.5-7B-Instruct} (4-bit NF4). Under 72\% distractor noise, SOF achieves \textbf{92.0\%} end-to-end accuracy (with 0\% over-refusal on clean tasks), outperforming a prompt-engineered safety agent (\textbf{52.0\%}) by +40 points and Naive RAG and Scoped-Filter baselines (\textbf{28.0\%}) by +64 points. On 80 real, zero-synthetic-prose instances from \texttt{SWE-bench Lite}, \texttt{MultiNLI}, \texttt{SQuAD~2.0}, and \texttt{HotpotQA}, SOF reaches \textbf{76.2\%} overall (\textbf{100.0\%} on \texttt{SWE-bench Lite}, \textbf{90.0\%} on \texttt{MultiNLI}) versus \textbf{50.0\%} for Prompt Safety and \textbf{38.8\%} for Naive RAG.
+\end{abstract}
+
+\input{body}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

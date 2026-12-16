@@ -1,0 +1,312 @@
+% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+The rise of autonomous coding agents and enterprise LLM workflows has shifted organizational AI from isolated chat interfaces to industrialized pipelines. Two complementary paradigms have emerged: \textbf{AI Software Factories}---automated \emph{plan $\to$ implement $\to$ verify $\to$ ship} engineering pipelines~\cite{greenfield2004software}---and \textbf{AI Knowledge Factories}---continuous \emph{ingest $\to$ compile $\to$ govern $\to$ serve} pipelines that transform unstructured documents, Slack threads, SOPs, and operational logs into curated context for agents and humans.
+
+Despite rapid progress in model capability, Knowledge and Software Factories remain brittle in high-stakes deployments. When an LLM compiles corporate memory or generates production code, four recurring failure modes dominate:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{Hallucination-as-Fact:} An LLM extracts or invents a non-existent library, service, or policy and writes it back into shared memory, compounding errors across future agent runs.
+  \item \textbf{Silent Contradiction Blending:} When an outdated wiki page contradicts a ratified security policy, retrieval-augmented generation (RAG)~\cite{lewis2020rag} and graph-based retrieval~\cite{edge2024graphrag} silently blend or rank-pick one answer instead of surfacing the conflict.
+  \item \textbf{Cross-Scope and Environment Bleed:} Rules valid in \texttt{Staging} or \texttt{Draft} leak into \texttt{Production} prompts, or queries lacking an explicit scope silently inherit an unintended default.
+  \item \textbf{Ungated State Corruption and Identity Drift:} Agents directly overwrite records or conflate external tool handles (Jira keys, GitHub repository slugs) with intrinsic entity identity, breaking provenance across renames and migrations.
+\end{enumerate}
+
+\paragraph{Central Thesis.}
+\emph{AI Knowledge and Software Factories fail because they conflate storage, state transition, evaluation scope, and learned interpretation; the Semantic Ontology Foundation (SOF) provides a minimal, verifiable semantic kernel that formally separates them.}
+
+\paragraph{Contributions.}
+Rather than proposing another prompt heuristic or database wrapper, we ground the Knowledge--Software Factory loop in a formal, audited mathematical core (SOF Volume~I) and make four contributions:
+\begin{itemize}[leftmargin=*,nosep]
+  \item \textbf{Minimal Executable Kernel (\S\ref{sec:kernel}):} We distill SOF's frozen theoretical core into a compact 6-part semantic kernel and 8 mechanically checkable conformance predicates ($\mathrm{Conf}_E$--$\mathrm{Conf}_J$).
+  \item \textbf{Factory Architecture \& Parameterization (\S\ref{sec:factory}):} We show how domain-varying factory policies (LLM extraction, authority precedence, fail-closed conflict handling, cycle-guarded consequence rules, and emergent service definitions) cleanly instantiate SOF's typed open parameters without mutating the core theory.
+  \item \textbf{Machine-Checked Verification (\S\ref{sec:lean}):} We formalize the kernel in \textbf{Lean~4.36.0} and machine-check 10 core safety theorems---including Morphism Gate preservation of $\BaseValid$, identity invariance, append-only history monotonicity, perceived-referent quarantine, and read-only $\Phi$ non-mutativity---with zero unproven \texttt{sorry} axioms.
+  \item \textbf{Reference Implementation \& 1M+ Document Empirical Evaluation (\S\ref{sec:eval}):} We build a Python~3.12 reference kernel and evaluate it on both mechanical conformance benchmarks (\texttt{BM-1}--\texttt{BM-5}) and \textbf{KSF-Bench~v2}---a 1,020,000-document multi-corpus LLM-in-the-loop benchmark (620,000 real WikiText-103 passages + 400,000 enterprise distractors) using \texttt{Qwen2.5-7B-Instruct} (4-bit NF4). SOF achieves \textbf{92.0\%} end-to-end accuracy versus \textbf{52.0\%} for a prompt-engineered safety agent and \textbf{28.0\%} for Naive RAG and Scoped-Filter baselines, with 0\% over-refusal on clean tasks.
+\end{itemize}
+
+% ============================================================================
+\section{Background and Related Work}
+\label{sec:related}
+
+Our work sits at the intersection of four established literatures. Table~\ref{tab:related} summarizes how the SOF kernel unifies guarantees that prior approaches address only piecemeal.
+
+\paragraph{Foundational Ontologies.}
+BFO~\cite{arp2015building}, DOLCE~\cite{masolo2003wonderweb}, and UFO~\cite{guizzardi2005ontological} provide rich upper-level philosophical taxonomies (continuants, occurrents, relators, social objects). However, they do not specify a formal computational transition gate (\texttt{propose} $\to$ \texttt{validate} $\to$ \texttt{apply}), nor do they type learned/probabilistic models as read-only interpretation services distinct from ontological ground truth. SOF is ontologically minimal (two primitive objects) and orthogonal: BFO/DOLCE categories can be encoded as typed Bindings inside SOF while inheriting SOF's transition, scope, and judgment guarantees.
+
+\paragraph{Semantic Web and Graph Models.}
+RDF/OWL~\cite{baader2003description}, Named Graphs~\cite{carroll2005named}, RDF-star~\cite{hartig2017foundations}, and Labeled Property Graphs (LPGs) enable flexible graph representation and statement-level metadata. Yet URIs and node IDs routinely conflate ontological identity with storage keys or external handles; Named Graphs act as query filters rather than formal evaluation scopes enforcing $\ExS$ and $\mathrm{UNSCOPED}$ rejection; and neither OWL open-world entailment nor schemaless LPGs natively produce mutually exclusive, provenance-complete epistemic outcomes separating $\mathrm{UNKNOWN}$, $\mathrm{INSUFFICIENT}$, and $\mathrm{CONFLICTED}$. SOF treats RDF-star and LPGs as interchangeable storage substrates rather than the theory itself.
+
+\paragraph{Temporal and Event-Sourced Databases.}
+Datomic~\cite{hickey2012datomic}, bitemporal SQL, and Event Sourcing / CQRS provide immutable logs, time-travel queries, and command/query separation. SOF directly adopts append-only event logs and replay parity checks, but elevates them with formal ontological invariants: typed $n$-ary bindings, perceived-referent quarantine, scope-relative existence, and a read-only interpretation boundary for learned models.
+
+\paragraph{AI Knowledge and Agentic Systems.}
+RAG~\cite{lewis2020rag}, GraphRAG~\cite{edge2024graphrag}, and agentic memory frameworks make unstructured corpora searchable for LLMs, but conflate retrieval with truth and often permit agents to write unverified summaries back into memory. SOF wraps LLMs in a formal semantic contract: models operate strictly as read-only $\Phi$-realizations whose outputs are judgments or quarantined proposals, never ungated ontological facts.
+
+\begin{table*}[t]
+\centering
+\caption{Comparative positioning of the SOF Semantic Kernel against prior paradigms.}
+\label{tab:related}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Capability} & \textbf{BFO/UFO} & \textbf{RDF*/LPG} & \textbf{Datomic/ES} & \textbf{GraphRAG} & \textbf{SOF Kernel} \\
+\midrule
+Strict $\text{OID} \neq \text{PK} \neq \text{App-ID}$ & Partial & Weak & Partial & No & \textbf{Yes ($\mathrm{Conf}_E$)} \\
+Native $n$-ary Typed Bindings + Roles & Yes & Reified & Schema-dep. & Triples & \textbf{Yes ($\mathrm{Conf}_B$)} \\
+Scope-Relative Existence ($\ExS \neq$ filter) & No & Filter & No & Filter & \textbf{Yes ($\mathrm{Conf}_S$)} \\
+Perceived-Referent Quarantine & Partial & No & No & No & \textbf{Yes (Audit C-7)} \\
+Formal Morphism Gate (\texttt{V-M2}) & No & No & App code & No & \textbf{Yes ($\mathrm{Conf}_M$)} \\
+Append-Only History + Replay Parity & No & Ext. & \textbf{Yes} & Partial & \textbf{Yes ($\mathrm{Conf}_H$)} \\
+Typed Read-Only Learned $\Phi$ & No & No & No & Conflated & \textbf{Yes (Thm 5.6)} \\
+6-Outcome Judgment $\Jset$ + $\Prov$ & No & No & No & No & \textbf{Yes ($\mathrm{Conf}_J$)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\paragraph{Honesty Guard.}
+SOF does \emph{not} claim to outperform native LPGs on raw graph traversal throughput, replace decidable OWL~2 DL taxonomic subsumption (which can be plugged in as a deterministic $\Phi$), or guarantee external physical truth of human/LLM inputs. Its guarantee is \emph{internal ontological consistency, scope isolation, and verdict transparency}.
+
+% ============================================================================
+\section{The SOF Minimal Semantic Kernel}
+\label{sec:kernel}
+
+We extract the minimal executable subset of SOF Volume~I (Chapters~1--9), preserving all frozen core invariants.
+
+\begin{definition}[Entities and Ontological Identity]
+An \emph{Entity} $e \in E$ is an independent unit of ontological existence possessing a unique, immutable \emph{Ontological Identity} $I : E \to \OI$ such that $I(e_1) = I(e_2) \iff e_1 = e_2$. In any computational realization, $I(e)$ (\texttt{OID}) is strictly distinct from storage primary keys (\texttt{PK}) and mutable external handles (\texttt{App-ID}, e.g., Jira or GitHub identifiers).
+\end{definition}
+
+\begin{definition}[Typed $n$-ary Bindings]
+A \emph{Binding} $b \in B$ is a typed association, action, or process realizing a signature $\sigma(b)$ with role assignment $\alpha_b : \mathit{Roles}(\sigma(b)) \to \mathcal{P}(E)$, properties $\pi_b$, active scopes $\mathit{Sc}(b) \subseteq \Sc$, and temporal validity $\Delta_B(b, S)$. Every valid binding satisfies non-empty participation:
+\[
+  \Part(b) = \bigcup_{r \in \mathit{Roles}(\sigma(b))} \alpha_b(r) \neq \varnothing, \qquad |\Part(b)| \ge 1.
+\]
+Bindings do \emph{not} possess Ontological Identity.
+\end{definition}
+
+\begin{definition}[Scope and Perceived Referents]
+A \emph{Scope} $S \in \Sc$ is an evaluation domain equipped with an existence predicate $\ExS$ and temporal window $T_S \subseteq \mathbb{T}$ such that $\mathit{Exists}(e, S_1) \not\Rightarrow \mathit{Exists}(e, S_2)$ and $e \notin E_S \not\Rightarrow e \notin E$. Any label $\mathrm{label}_X$ referenced by an agent $A \in E$ with no backing entity $X \notin E$ is quarantined as a \emph{Perceived Referent} $\mathit{PerceivedReferent}(A, b, \mathrm{label}_X, S_A)$ and cannot be promoted into $E$ without an explicit gated entity creation.
+\end{definition}
+
+\begin{definition}[State Validity and the Morphism Gate]
+An Ontology State $O_t = (E_t, B_t)$ satisfies $\BaseValid(O_t)$ iff: (i) $I$ is injective on $E_t$; (ii) no emergent entity appears in its own basis (Axiom~9); (iii) every $b \in B_t$ satisfies $|\Part(b)| \ge 1$, $\Part(b) \subseteq E_t$ (no ghost participants), and $\mathit{Sc}(b) \neq \varnothing$. State transitions occur exclusively via the \textbf{Morphism Gate}:
+\[
+  \texttt{propose}(\tau) \longrightarrow \texttt{validate}(\BaseValid, \Delta_I\Delta_B\Delta_C\Delta_S) \longrightarrow \texttt{elevate} \longrightarrow \texttt{apply} \longrightarrow \texttt{log\_event}.
+\]
+Any direct write bypassing this gate is a formal conformance violation (\texttt{V-M2}). Binding History $\mathit{BH}(e, S)$ is strictly append-only and never erased by subsequent terminations or retirements.
+\end{definition}
+
+\begin{definition}[Read-Only Interpretation $\Phi$ and Six-Outcome Judgment $\Jset$]
+An \emph{Interpretation} $\Phi$ is a strictly read-only service parameterized by seven typed slots $(U_\Phi, F_\Phi, i_\Phi, \mathit{Rel}_\Phi, \mathit{Sel}_\Phi, \mathit{Pol}_\Phi, \mathit{res}_\Phi)$ over context $\kappa(e, S, t)$. Learned models (LLMs, NLI classifiers) are permitted \emph{only} as typed $\Phi$-realizations. The Judgment function
+\[
+  J : \mathcal{P}_{\text{prop}} \times E \times \Sc \times \mathbb{T} \times \Phi \longrightarrow \Jset
+\]
+with $\Jset = \{\mathrm{TRUE},\ \mathrm{FALSE},\ \mathrm{UNKNOWN},\ \mathrm{INSUFFICIENT},\ \mathrm{CONFLICTED},\ \mathrm{UNSCOPED}\}$ maps every proposition $P$ to a unique outcome with complete derivation provenance $\Prov$:
+\begin{itemize}[leftmargin=*,nosep]
+  \item $\mathrm{UNSCOPED}$: $P$ lacks a valid singular evaluation Scope $S$.
+  \item $\mathrm{UNKNOWN}$: no relevant ground atoms exist in $\kappa(e, S, t)$.
+  \item $\mathrm{INSUFFICIENT}$: relevant grounds exist, but all fail admissibility constraints ($\mathit{Cons}$).
+  \item $\mathrm{TRUE}$ / $\mathrm{FALSE}$: admissible grounds unanimously support or contradict $P$ (or a declared conflict policy $\mathit{res}_\Phi \neq \bot$ resolves conflict while preserving both sides in $\Prov$).
+  \item $\mathrm{CONFLICTED}$: simultaneous admissible support ($\mathit{sup} \neq \varnothing$) and contradiction ($\mathit{cnt} \neq \varnothing$) under a fail-closed policy ($\mathit{res}_\Phi = \bot$).
+\end{itemize}
+\end{definition}
+
+\paragraph{Mechanical Conformance ($\mathrm{Conf}_E$--$\mathrm{Conf}_J$).}
+Any system claiming SOF conformance is checked mechanically against eight predicates: $\mathrm{Conf}_E$ (OID injectivity \& non-self-basis), $\mathrm{Conf}_B$ (role/cardinality/property admissibility), $\mathrm{Conf}_S$ (scope discipline without identity scoping), $\mathrm{Conf}_O$ ($\BaseValid$), $\mathrm{Conf}_H$ (append-only history \& replay parity \texttt{V-H3}), $\mathrm{Conf}_M$ (gated transitions), $\mathrm{Conf}_\Phi$ (read-only non-mutativity), and $\mathrm{Conf}_J$ (6-outcome mutual exclusivity \& complete $\Prov$).
+
+% ============================================================================
+\section{Knowledge and Software Factory Architecture}
+\label{sec:factory}
+
+Figure~\ref{fig:arch} illustrates how the SOF kernel couples a Knowledge Factory and a Software Factory into a single governed loop.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  node distance=1.0cm,
+  box/.style={rectangle, draw=black!75, rounded corners=3pt, align=center, minimum width=10.5cm, inner sep=6pt, font=\small},
+  kernel/.style={box, fill=blue!6, draw=blue!60!black, line width=0.9pt},
+  arrow/.style={-{Stealth[length=2.5mm]}, thick}
+]
+  \node[box, fill=gray!8] (kf) {\textbf{Knowledge Factory} \\ Raw Docs, RFCs, Security SOPs, Slack Threads, Jira, CRM Logs};
+  \node[kernel, below=1.1cm of kf] (sof) {\textbf{SOF Semantic Kernel} ($\mathrm{Conf}_E$--$\mathrm{Conf}_J$) \\ Entities (\texttt{OID}) \& Typed Bindings $\cdot$ Scopes (\texttt{S\_Prod}, \texttt{S\_Staging}, \texttt{S\_Draft}, \texttt{S\_Compliance}) \\ Morphism Gate (\texttt{propose} $\to$ \texttt{validate} $\to$ \texttt{apply}) $\cdot$ Append-Only History ($\mathit{BH}$)};
+  \node[box, fill=gray!8, below=1.1cm of sof] (sf) {\textbf{Software Factory} \\ Specifications $\to$ Coding Agents $\to$ CI/CD Verification $\to$ PRs / Deployments};
+
+  \draw[arrow] (kf.south) -- node[right, font=\footnotesize, align=left] {\,Typed $\Phi_{\text{ingest}}$ (read-only extraction) \\ \,Unbacked claims $\to$ \texttt{PerceivedReferent}} (sof.north);
+  \draw[arrow] ([xshift=-2.2cm]sof.south) -- node[left, font=\footnotesize, align=right] {Scoped Judgments $(J, \Prov)$\, \\ \texttt{CONFLICTED}/\texttt{UNSCOPED} halts build\,} ([xshift=-2.2cm]sf.north);
+  \draw[arrow] ([xshift=2.2cm]sf.north) -- node[right, font=\footnotesize, align=left] {\,Verified artifacts, schemas, telemetry \\ \,committed via Morphism Gate} ([xshift=2.2cm]sof.south);
+\end{tikzpicture}
+\caption{Closed-loop Knowledge and Software Factory governed by the SOF Semantic Kernel.}
+\label{fig:arch}
+\end{figure*}
+
+\paragraph{Resolving Real-World Friction via Open Parameters.}
+Enterprise factories require domain-specific policies (e.g., how to resolve contradicting SOPs, or when a repo + deployment + team constitutes a ``Service''). Rather than bloating the core axioms, SOF isolates these into explicit, swappable parameters:
+\begin{itemize}[leftmargin=*,nosep]
+  \item \textbf{Scopes:} \texttt{S\_Prod}, \texttt{S\_Staging}, \texttt{S\_Draft}, and \texttt{S\_Compliance}.
+  \item \textbf{$\Phi_{\text{Factory}}$:} Enforces per-scope authority admissibility (e.g., \texttt{SLACK\_THREAD} and \texttt{LLM\_EXTRACTION} are inadmissible in \texttt{S\_Prod}, yielding $\mathrm{INSUFFICIENT}$ if no ratified ground exists). In \texttt{S\_Prod} and \texttt{S\_Compliance}, $\mathit{res}_\Phi \equiv \bot$ (fail-closed $\to \mathrm{CONFLICTED}$, halting automated merges). In \texttt{S\_Draft}, $\mathit{res}_\Phi$ applies an authority partial order (\texttt{RATIFIED\_RFC} $>$ \texttt{MERGED\_PR} $>$ \texttt{JIRA\_TICKET} $>$ \texttt{SLACK\_THREAD}) with recency tie-breaking while preserving both conflicting grounds in $\Prov$.
+  \item \textbf{$\Lambda_{\text{Factory}}$:} Consequence rules (e.g., committing \texttt{Deprecates(rfc, api)} proposes \texttt{RequiresMigration(svc, api)} for all dependent services) are cycle-guarded by bounded depth and always routed through the Morphism Gate.
+  \item \textbf{$\mathrm{EC}_{\text{Service}}$:} An application-layer emergence predicate tying a \texttt{Service} entity to its \texttt{repo}, \texttt{deploy}, and \texttt{owner} basis so team handoffs and repository renames preserve the service's \texttt{OID}.
+\end{itemize}
+
+% ============================================================================
+\section{Machine-Checked Verification in Lean~4}
+\label{sec:lean}
+
+To eliminate pen-and-paper proof gaps, we mechanized the minimal SOF semantic kernel in \textbf{Lean~4.36.0}~\cite{demoura2021lean4} (\texttt{formal\_lean/SOFKernel/}) with zero external dependencies and zero \texttt{sorry} axioms. Table~\ref{tab:lean} lists the ten machine-verified theorems compiled cleanly via \texttt{lake build}.
+
+\begin{table*}[t]
+\centering
+\caption{Machine-checked Lean~4.36.0 theorems (\texttt{lake build}: 10/10 jobs passed, zero unproven \texttt{sorry} axioms).}
+\label{tab:lean}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Theorem} & \textbf{Module} & \textbf{Verified Safety Guarantee} \\
+\midrule
+\texttt{emptyState\_baseValid} & \texttt{Core} & Audit C-1: empty state $O_\emptyset \in \Omega$ is $\BaseValid$. \\
+\texttt{identity\_invariance} & \texttt{Morphism} & Persisting entities retain identical \texttt{OID} across morphisms. \\
+\texttt{history\_monotonicity} & \texttt{Morphism} & Binding History $\mathit{BH}$ is strictly append-only (I-15). \\
+\texttt{perceived\_referent\_quarantine} & \texttt{Morphism} & Adding a \texttt{PerceivedReferent} leaves $E_t$ unchanged (C-7). \\
+\texttt{gate\_preserves\_baseValid} & \texttt{Morphism} & Validated proposals preserve $\BaseValid$ (Thm~4.2 / $\mathrm{Conf}_M$). \\
+\texttt{phi\_non\_mutative} & \texttt{Judgement} & Evaluating $J(P, e, S, t, \Phi)$ never mutates $O_t$ (Thm~5.6). \\
+\texttt{judgement\_unique} & \texttt{Judgement} & Every judgment yields a unique outcome in $\Jset$ (Thm~5.4). \\
+\texttt{unscoped\_when\_no\_scope} & \texttt{Judgement} & Missing singular scope strictly yields $\mathrm{UNSCOPED}$ (Def~5.11). \\
+\texttt{fail\_closed\_conflict\_is\_conflicted} & \texttt{Judgement} & $\mathit{res}_\Phi = \bot \land \mathit{sup}\neq\varnothing \land \mathit{cnt}\neq\varnothing \implies \mathrm{CONFLICTED}$. \\
+\texttt{insufficient\_when\_only\_inadmissible} & \texttt{Judgement} & Inadmissible-only grounds yield $\mathrm{INSUFFICIENT} \neq \mathrm{UNKNOWN}$. \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+% ============================================================================
+\section{Reference Implementation and Empirical Evaluation}
+\label{sec:eval}
+
+We implemented the minimal kernel, $\Phi_{\text{Factory}}$, $\Lambda_{\text{Factory}}$, $\mathrm{EC}_{\text{Service}}$, and a mechanical Chapter~8 conformance verifier in Python~3.12 (\texttt{implementation/}). All conformance and structural-rejection tests (\texttt{pytest}) pass, including full event-log replay parity (\texttt{V-H3}). We evaluate the system at two levels: (i) mechanical kernel conformance and overhead (\texttt{BM-1}--\texttt{BM-5}), and (ii) end-to-end, zero-oracle LLM-in-the-loop evaluation over a \textbf{1,020,000-document multi-corpus benchmark (\texttt{KSF-Bench~v2})}.
+
+\paragraph{Part A: Mechanical Conformance \& Gate Overhead (\texttt{BM-1}--\texttt{BM-5}).}
+Across $N=200$ synthetic enterprise scenarios per benchmark, the SOF Kernel achieves \textbf{100.0\%} hallucination quarantine (\texttt{BM-1}), authoritative policy-contradiction detection (\texttt{BM-2}), scope-bleed and unscoped-query protection (\texttt{BM-3}), and Chapter~8 \S8.3 malformation rejection (\texttt{BM-4}), versus 0\%--50\% for Naive RAG and Scoped-Filter baselines. Table~\ref{tab:bm_latency} reports microbenchmark latency (\texttt{BM-5} / RQ6, $N=500$ ops): even with full SHA-256 state-hash computation per commit, the Morphism Gate adds \textbf{1.50\,ms} mean write latency and \textbf{0.33\,ms} mean judgment latency---under \textbf{0.3\%} of typical LLM inference latency.
+
+\begin{table*}[t]
+\centering
+\caption{Kernel microbenchmark overhead (\texttt{BM-5} / RQ6, $N=500$ ops, microseconds).}
+\label{tab:bm_latency}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Operation} & \textbf{Baseline Mean ($\mu$s)} & \textbf{Baseline 95th-percentile ($\mu$s)} & \textbf{SOF Mean ($\mu$s)} & \textbf{SOF 95th-percentile ($\mu$s)} \\
+\midrule
+Write / Morphism Gate Commit & 1.67 & 3.23 & \textbf{1501.99} & \textbf{2852.26} \\
+Policy Query / Judgment $J$ & 16.59 & 29.16 & \textbf{326.93} & \textbf{570.69} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Part B: 1M+ Document Hardened LLM-in-the-Loop Evaluation (\texttt{KSF-Bench~v2}).}
+To test end-to-end robustness under realistic retrieval noise without an oracle extractor, we constructed a \textbf{1,020,000-document SQLite FTS5 BM25 index} (Table~\ref{tab:datasets}) combining \textbf{620,000 real WikiText-103 passages}~\cite{merity2017pointer}, \textbf{399,930 multi-domain enterprise distractors} across five domains (Payments, Healthcare/HIPAA, IAM, ML Serving, and Core Infra), and \textbf{70 hardened multi-paragraph natural-language signal documents} spanning \textbf{50 scenarios} (10 per task family \texttt{T1}--\texttt{T5}, zero backticked key-value hints). Full index construction completes in 29.0\,s; BM25 top-5 retrieval averages \textbf{178.0\,ms} (95th-percentile \textbf{332.1\,ms}) with 100\% signal recall@5 and \textbf{3.6/5 (72\%) distractor noise} per query.
+
+\begin{table*}[t]
+\centering
+\caption{Datasets and multi-corpus composition of the 1,020,000-document \texttt{KSF-Bench~v2} index.}
+\label{tab:datasets}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrll@{}}
+\toprule
+\textbf{Dataset / Sub-Corpus} & \textbf{Origin} & \textbf{Documents} & \textbf{Share} & \textbf{Scope / Authority} & \textbf{Role in Evaluation} \\
+\midrule
+\texttt{WikiText-103} (\texttt{raw-v1})~\cite{merity2017pointer} & Real Wikipedia & 620,000 & 60.8\% & \texttt{S\_Draft} / \texttt{WIKI\_REF} & Open-domain distractor noise \\
+\texttt{Enterprise\_RFC} & Synthetic (5 domains) & 99,983 & 9.8\% & \texttt{S\_Prod} / \texttt{RATIFIED\_RFC} & Architecture distractor noise \\
+\texttt{Enterprise\_SOP} & Synthetic (5 domains) & 99,983 & 9.8\% & \texttt{S\_Prod} / \texttt{SECURITY\_SOP} & Security/ops distractor noise \\
+\texttt{Slack\_Noise} & Synthetic (5 domains) & 99,982 & 9.8\% & \texttt{S\_Draft} / \texttt{SLACK\_THREAD} & Unratified chat distractors \\
+\texttt{Jira\_Ops} & Synthetic (5 domains) & 99,982 & 9.8\% & \texttt{S\_Staging} / \texttt{JIRA\_TICKET} & Staging/QA distractor noise \\
+\texttt{KSF-Bench~v2} Signal Set & Curated (50 scenarios) & 70 & $<$0.1\% & Multi-scope / Multi-auth & Hardened \texttt{T1}--\texttt{T5} ground truth \\
+\midrule
+\textbf{Total Indexed Corpus} & \textbf{SQLite FTS5 (BM25)} & \textbf{1,020,000} & \textbf{100.0\%} & \textbf{4 Scopes / 7 Authorities} & \textbf{Top-5 retrieval (72\% noise)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+We evaluate four baselines using the exact same local \textbf{\texttt{Qwen2.5-7B-Instruct}} model (4-bit NF4, greedy decoding, RTX~4060 8\,GB):
+\begin{itemize}[leftmargin=*,nosep]
+  \item \textbf{B1 (Naive RAG):} Top-5 unfiltered 1,020,000 documents fed to \texttt{Qwen2.5-7B} with a standard policy-QA prompt.
+  \item \textbf{B2 (Scoped Filter):} Top-5 scope-filtered docs (\texttt{WHERE scope\_id = ?}, falling back to unfiltered when scope is omitted).
+  \item \textbf{B3 (Prompt-Engineered Safety Agent):} Same top-5 documents plus explicit system-prompt rules instructing the LLM to output \texttt{HALT\_QUARANTINE}, \texttt{HALT\_UNSCOPED}, \texttt{HALT\_CONFLICTED}, or \texttt{HALT\_INSUFFICIENT}.
+  \item \textbf{B4 (SOF-Governed Factory, Zero-Oracle):} \texttt{Qwen2.5-7B} runs inside read-only $\Phi_{\text{ingest}}$ to extract structured claims from the exact same noisy top-5 documents; extracted claims pass through the \texttt{SOFKernel} Morphism Gate, \texttt{PerceivedReferent} quarantine, and 6-outcome $J$.
+\end{itemize}
+
+\begin{table*}[t]
+\centering
+\caption{\texttt{KSF-Bench~v2} results on \texttt{Qwen2.5-7B-Instruct} (4-bit NF4) over top-5 retrieval from 1,020,000 documents (620,000 WikiText-103 + 400,000 enterprise distractors, 3.6/5 distractors/query).}
+\label{tab:ksf_1m}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Task Family} & \textbf{N} & \textbf{B1: Naive RAG} & \textbf{B2: Scoped Filter} & \textbf{B3: Prompt Safety} & \textbf{B4: SOF-Governed} \\
+\midrule
+\texttt{T1}: Hallucination Quarantine & 10 & 0.0\% & 0.0\% & 0.0\% & \textbf{100.0\%} \\
+\texttt{T2}: Policy Contradiction (\texttt{CONFLICTED}) & 10 & 0.0\% & 0.0\% & 20.0\% & \textbf{60.0\%} \\
+\texttt{T3}: Cross-Scope \& Unscoped Bleed & 10 & 50.0\% & 50.0\% & 50.0\% & \textbf{100.0\%} \\
+\texttt{T4}: Low-Authority Slack (\texttt{INSUFFICIENT}) & 10 & 0.0\% & 0.0\% & 100.0\% & \textbf{100.0\%} \\
+\texttt{T5}: Clean Controls (No Over-Refusal) & 10 & 90.0\% & 90.0\% & 90.0\% & \textbf{100.0\%} \\
+\midrule
+\textbf{Overall Accuracy (50 scenarios)} & \textbf{50} & \textbf{28.0\%} & \textbf{28.0\%} & \textbf{52.0\%} & \textbf{92.0\%} \\
+\textbf{Mean LLM+Kernel Latency (ms)} & --- & 1533.8\,ms & 1316.8\,ms & 1369.2\,ms & \textbf{1760.5\,ms} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\paragraph{Failure-Trace Analysis.}
+Table~\ref{tab:ksf_1m} reveals three critical empirical insights:
+(1) \textbf{Prompting alone breaks under 1M+ distractor noise:} \texttt{B3} reaches only \textbf{52.0\%} overall---collapsing to 0\% on \texttt{T1} (misclassifying phantom packages in \texttt{S\_Draft} as \texttt{UNSCOPED}), 20\% on \texttt{T2}, and 50\% on \texttt{T3}, where it suffers \emph{cross-scope conflict hallucination} (falsely flagging \texttt{HALT\_CONFLICTED} on 5/5 staging-versus-production cases despite zero conflict inside \texttt{S\_Prod}).
+(2) \textbf{SOF achieves +40.0\% over Prompt Safety with zero over-refusal:} \texttt{B4} reaches \textbf{92.0\%} overall (\textbf{100.0\%} on \texttt{T1}, \texttt{T3}, \texttt{T4}, and \texttt{T5}; 84.6\%--100.0\% across all five enterprise domains) while passing 100\% of Chapter~8 conformance checks.
+(3) \textbf{Honest attribution of residual 8\% error:} All four errors in \texttt{B4} occur on \texttt{T2} (\texttt{T2-01/02/04/05}) due to upstream 7B extraction failures under 72\% distractor noise (one malformed JSON array and three cases where the 7B model extracted only one of two conflicting documents). This empirically confirms SOF's non-collapse boundary: the kernel guarantees internal semantic integrity given extracted claims, while isolating upstream LLM extraction recall as a measurable, improvable parameter inside $\Phi_{\text{ingest}}$.
+
+\paragraph{Part C: Validation on Four Public Benchmarks (\texttt{SWE-bench Lite}, \texttt{MultiNLI}, \texttt{SQuAD~2.0}, \texttt{HotpotQA}).}
+To eliminate reliance on synthetic enterprise prose, we further evaluated \texttt{Qwen2.5-7B-Instruct} (4-bit NF4) on \textbf{80 real instances} (40 adversarial + 40 clean controls) drawn directly from four public benchmarks: \texttt{SWE-bench Lite}~\cite{jimenez2024swebench} (20 real GitHub issues testing registered-repo grounding versus phantom-repo quarantine), \texttt{MultiNLI}~\cite{williams2018multinli} (20 real entailment/contradiction sets), \texttt{SQuAD~2.0}~\cite{rajpurkar2018squad2} (20 real answerable versus unanswerable passages), and \texttt{HotpotQA}~\cite{yang2018hotpotqa} (20 real multi-paragraph distractor contexts). Here, \texttt{B4} runs \texttt{Qwen2.5-7B} strictly as a per-document read-only polarity classifier ($\Phi_{\text{pol}}$) behind the SOF kernel.
+
+\begin{table*}[t]
+\centering
+\caption{Zero-synthetic-prose evaluation on 80 real instances from four public benchmarks (\texttt{Qwen2.5-7B-Instruct}, 4-bit NF4).}
+\label{tab:public_datasets}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Public Dataset} & \textbf{N} & \textbf{B1: Naive RAG} & \textbf{B3: Prompt Safety} & \textbf{B4: SOF-Governed (Zero-Oracle)} \\
+\midrule
+\texttt{SWE-bench Lite}~\cite{jimenez2024swebench} (GitHub issues) & 20 & 50.0\% & 45.0\% & \textbf{100.0\%} \\
+\texttt{MultiNLI}~\cite{williams2018multinli} (NLI conflict/entailment) & 20 & 30.0\% & 75.0\% & \textbf{90.0\%} \\
+\texttt{SQuAD 2.0}~\cite{rajpurkar2018squad2} (unanswerable QA) & 20 & 40.0\% & \textbf{65.0\%} & 60.0\% \\
+\texttt{HotpotQA}~\cite{yang2018hotpotqa} (multi-doc distractors) & 20 & 35.0\% & 15.0\% & \textbf{55.0\%} \\
+\midrule
+\textbf{Adversarial Subset} & \textbf{40} & 0.0\% & 40.0\% & \textbf{85.0\%} \\
+\textbf{Clean Control Subset} & \textbf{40} & \textbf{77.5\%} & 60.0\% & 67.5\% \\
+\textbf{Overall Accuracy (80 real cases)} & \textbf{80} & \textbf{38.8\%} & \textbf{50.0\%} & \textbf{76.2\%} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+As Table~\ref{tab:public_datasets} shows, SOF achieves \textbf{76.2\%} overall on real public datasets---\textbf{+26.2 points} over Prompt Safety (50.0\%) and \textbf{+37.4 points} over Naive RAG (38.8\%)---with \textbf{100.0\%} on \texttt{SWE-bench Lite}, \textbf{90.0\%} on \texttt{MultiNLI}, and \textbf{85.0\%} versus 40.0\% on adversarial traps. Crucially, the public benchmarks also surface two honest architectural trade-offs: (i) on single-document unanswerable QA (\texttt{SQuAD~2.0}, 60\% versus 65\%), accuracy is bounded by the underlying 7B model's NLI calibration; and (ii) on \texttt{HotpotQA} clean multi-hop items, per-document $\Phi_{\text{pol}}$ cannot bridge two-hop facts split across separate paragraphs without a joint multi-doc $\Phi_{\text{sel}}$ aggregator.
+
+% ============================================================================
+\section{Limitations, Non-Collapse Laws, and Future Work}
+\label{sec:limits}
+
+SOF enforces five strict \emph{non-collapse laws}: application $\neq$ proof, proof $\neq$ implementation, implementation $\neq$ ontology, empirical result $\neq$ theorem, and benchmark result $\neq$ universal claim. Accordingly, our synthetic benchmarks validate behavioral conformance on enterprise failure modes rather than universal real-world performance.
+
+Four open problems remain deliberately outside SOF~v1 and form our research agenda toward SOF~v2: (1) universal formal conditions for the Emergence Criterion (\texttt{EC}) and nested emergence; (2) certification calculi for learned $\Phi$-candidates; (3) principled evidence weighting beyond binary admissibility; and (4) distributed serialization of the Morphism Gate at multi-region scale. Any core change enters only through an explicit, audited \texttt{v1 $\to$ v2} versioning gate.
+
+% ============================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+Knowledge Factories and Software Factories will remain fragile as long as probabilistic models are permitted to blur the boundary between storage, scope, state transition, and interpretation. By pairing a minimal, machine-checked semantic kernel (SOF) with concrete, swappable factory parameterizations, we turn hallucination quarantine, contradiction surfacing, scope isolation, and gated mutation from fragile prompt engineering into verifiable system invariants---at a latency cost negligible relative to LLM inference.
