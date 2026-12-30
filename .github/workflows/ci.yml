@@ -1,0 +1,38 @@
+name: CI (Python Conformance & Lean 4 Proofs)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  python-tests:
+    name: Python SDK, MCP & Conformance Suite
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install sof-kernel (editable + dev)
+        run: pip install -e "./implementation[dev]"
+      - name: Run pytest conformance, SDK & MCP suite
+        run: pytest -v implementation/tests/
+      - name: Run live EIM-1 guardrail CLI demo
+        run: sof demo
+
+  lean4-proofs:
+    name: Lean 4 Machine-Checked Theorems
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan & Lean 4
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:stable
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Build & verify zero sorrys
+        working-directory: formal_lean
+        run: |
+          lake build
+          ! grep -rn "sorry" SOFKernel SOFKernel.lean

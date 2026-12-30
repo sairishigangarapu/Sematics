@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sof-kernel"
+version = "0.1.0"
+description = "Formal Semantic Kernel, @sof.gate SDK, and MCP Guardrail Server for AI Knowledge and Software Factories"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "Sai Rishi Gangarapu", email = "sairishigangarapu@gmail.com" },
+  { name = "Narendra Kanchi", email = "kanchinarendra07@gmail.com" },
+]
+keywords = ["ai-alignment", "mcp", "semantic-ontology", "agents", "guardrails", "formal-verification", "lean4"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/sairishigangarapu/Sematics"
+Repository = "https://github.com/sairishigangarapu/Sematics"
+Paper = "https://www.alphaxiv.org/abs/2612.formal-semantic-kernel-ai-factories"
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+sof = "sof_kernel.cli:main"
+sof-mcp = "sof_kernel.mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["sof_kernel*"]

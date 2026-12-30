@@ -1,0 +1,33 @@
+name: Publish sof-kernel to PyPI
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+jobs:
+  build-and-publish:
+    name: Build & Publish to PyPI (Trusted Publishing)
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install build tools & run tests
+        run: |
+          pip install build pytest
+          pip install -e "./implementation[dev]"
+          pytest -v implementation/tests/
+      - name: Build sdist and wheel
+        working-directory: implementation
+        run: python -m build
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: implementation/dist/

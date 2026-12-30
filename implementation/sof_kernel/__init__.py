@@ -22,6 +22,9 @@ from .types import (
 from .kernel import SOFKernel, ReadOnlyStateView
 from .interpretation import PhiParameters, PhiFactory, evaluate_judgement
 from .conformance import verify_all_conformance, ConformanceReport
+from .storage import SQLiteSOFStore
+from .sdk import SOF, GateBlockedError
+from .mcp_server import SOFMCPServer
 
 __all__ = [
     "OID",
@@ -48,4 +51,8 @@ __all__ = [
     "evaluate_judgement",
     "verify_all_conformance",
     "ConformanceReport",
+    "SQLiteSOFStore",
+    "SOF",
+    "GateBlockedError",
+    "SOFMCPServer",
 ]
