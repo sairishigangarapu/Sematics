@@ -9,6 +9,7 @@ import uuid
 from typing import Any, Callable, Dict, Iterable, List, Optional, Sequence, Tuple, TypeVar
 
 from .conformance import ConformanceReport, verify_all_conformance
+from .ingest import ClaimExtractor, IngestResult
 from .interpretation import DEFAULT_AUTHORITY_RANK, PhiFactory, PhiParameters, evaluate_judgement
 from .storage import SQLiteSOFStore
 from .types import (
@@ -268,6 +269,63 @@ class SOF:
             scope=scope,
             authority=authority,
             actor=actor,
+        )
+
+    def ingest_text(
+        self,
+        text: str,
+        scope: str,
+        authority: str,
+        extractor: ClaimExtractor,
+        predicate_hints: Sequence[str] = (),
+        actor: str = "Phi_ingest",
+        timestamp: Optional[int] = None,
+    ) -> IngestResult:
+        """
+        Read-only LLM ingestion (Phi_ingest): extracts structured claims from raw natural language
+        and routes every claim through the Morphism Gate (quarantining unbacked entities as
+        PerceivedReferents rather than polluting E).
+        """
+        view = self.kernel.read_only_view()
+        known_labels: List[str] = []
+        for oid in sorted(view.active_entities(), key=lambda o: o.value):
+            ent = view.get_entity(oid)
+            if ent is not None:
+                known_labels.extend(sorted(ent.app_ids))
+
+        claims, raw_out = extractor.extract(
+            text=text,
+            known_entities=known_labels,
+            predicate_hints=predicate_hints,
+        )
+        committed_ids: List[str] = []
+        quarantined: List[str] = []
+        rejected = 0
+
+        for cl in claims:
+            ev = self.post_binding(
+                signature="PolicyAssertion",
+                roles={"subject": [cl.target]},
+                properties={cl.predicate: cl.value},
+                scope=scope,
+                authority=authority,
+                actor=actor,
+                quarantine_unknown=True,
+                timestamp=timestamp,
+            )
+            if ev.proposal.add_perceived_referents:
+                quarantined.extend(pr.label for pr in ev.proposal.add_perceived_referents)
+            elif ev.accepted:
+                committed_ids.extend(b.binding_id for b in ev.proposal.add_bindings)
+            else:
+                rejected += 1
+
+        return IngestResult(
+            claims_extracted=tuple(claims),
+            committed_binding_ids=tuple(committed_ids),
+            quarantined_labels=tuple(quarantined),
+            rejected_count=rejected,
+            raw_output=raw_out,
         )
 
     # --- 3. Read-Only 6-Outcome Judgement ---

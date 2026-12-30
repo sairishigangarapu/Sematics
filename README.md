@@ -20,25 +20,33 @@ Building on the frozen Volume I monograph below, this repository includes the co
 | [`formal_lean/`](formal_lean/) | Machine-checked **Lean 4.36.0** formalization of the minimal SOF semantic kernel | **10 verified safety theorems** (`lake build`: 10/10 jobs passed, **0 `sorry`s**) |
 | [`implementation/`](implementation/) | Python 3.12 reference kernel (`sof_kernel/`), Chapter 8 conformance suite (`tests/`), and benchmark harnesses (`benchmarks/`) | **100.0%** on `BM-1`–`BM-4` (1.50 ms write / 0.33 ms judgment); **92.0%** vs. 52.0% Prompt Safety / 28.0% RAG on 1.02M-doc **`KSF-Bench v2`** (`Qwen2.5-7B-Instruct`); **76.2%** overall (**100%** `SWE-bench Lite`, **90%** `MultiNLI`) across 4 public benchmarks |
 
-### Quick Install & Developer SDK (`sof-kernel` + `sof-mcp`)
+### Quick Install & Developer SDK (`sof-kernel` v0.2.0 + `sof-mcp` + `sof-mcp-proxy`)
 ```bash
-# Install directly from GitHub (works today; once published to PyPI: pip install sof-kernel)
-pip install "git+https://github.com/sairishigangarapu/Sematics.git#subdirectory=implementation"
+pip install sof-kernel
+# or directly from GitHub:
+# pip install "git+https://github.com/sairishigangarapu/Sematics.git#subdirectory=implementation"
+
+# Scaffold sof.json + SQLite DB + MCP config in 2 seconds
+sof init ./my-factory
 
 # Run the live EIM-1 multi-agent drift guardrail demo
 sof demo
 ```
 
-Drop-in MCP server config for **Claude Code, Cursor, or Antigravity** (using `sof-mcp` or `uvx --from sof-kernel sof-mcp` once on PyPI):
+Drop-in MCP server or transparent MCP Proxy Gateway (blocks unauthorized downstream tool calls before forwarding):
 ```json
 {
   "mcpServers": {
     "sof-guardrail": {
       "command": "sof-mcp",
-      "args": ["--db", "sof_factory.db"]
+      "args": ["--config", "sof.json"]
     }
   }
 }
+```
+```bash
+# Wrap ANY downstream MCP server (GitHub, Postgres, Shell) behind SOF's Morphism Gate:
+sof-mcp-proxy --config sof.json --default-policy deny_unlisted -- <downstream-mcp-cmd>
 ```
 
 ### Quick Reproduction (Proofs, Tests & Benchmarks)
@@ -46,7 +54,7 @@ Drop-in MCP server config for **Claude Code, Cursor, or Antigravity** (using `so
 # 1. Machine-check all 10 Lean 4.36.0 theorems
 cd formal_lean && lake build
 
-# 2. Run Chapter 8 mechanical conformance, SQLite replay, @sof.gate & MCP tests (7/7)
+# 2. Run Chapter 8 conformance, SQLite replay, @sof.gate, MCP Proxy, ingest_text & adapters (11/11)
 PYTHONPATH=implementation pytest -v implementation/tests/
 
 # 3. Run mechanical kernel & latency benchmarks (BM-1..BM-5)

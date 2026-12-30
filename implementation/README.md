@@ -1,62 +1,51 @@
-# `sof-kernel` — Developer SDK, SQLite Store & MCP Guardrail Server
+# `sof-kernel` (v0.2.0) — Developer SDK, Structured LLM Ingestion & MCP Guardrail Proxy
 
-Lightweight, zero-dependency Python 3.10+ implementation of the **SOF v1 Minimal Semantic Kernel** ([alphaXiv paper](https://www.alphaxiv.org/abs/2612.formal-semantic-kernel-ai-factories)), with durable SQLite event-sourced persistence, the `@sof.gate` decorator, a developer CLI (`sof`), and a drop-in **MCP JSON-RPC 2.0 server (`sof-mcp`)**.
+Zero-dependency Python 3.10+ implementation of the **SOF v1 Minimal Semantic Kernel** ([alphaXiv paper](https://www.alphaxiv.org/abs/2612.formal-semantic-kernel-ai-factories)) designed for real production LLMs and agent frameworks:
 
-## Install (Editable)
+- **Durable SQLite Event-Sourced Store** (`SQLiteSOFStore`) with WAL mode and `V-H3` replay parity.
+- **Architectural Enforcement (`@sof.gate` + `sof-mcp-proxy`)** — puts SOF *in the execution path* so models cannot bypass guardrails.
+- **Self-Correcting MCP Server (`sof-mcp`)** — 9 tools including `sof_list_scopes`, `sof_list_schemas`, `sof_list_entities`, and structured `next_step` recovery hints on every block.
+- **Built-In Structured LLM Ingestion (`sof.ingest_text`)** — zero-dep adapters for OpenAI, Ollama, vLLM, Gemini OpenAI-compat, and Anthropic (`OpenAICompatibleExtractor`, `AnthropicExtractor`, `CallableExtractor`).
+- **2-Minute Onboarding (`sof init`) & Framework Adapters** — `SOFGuardNode` (LangGraph) and `SOFOpenAIToolRouter` (OpenAI / Ollama / Anthropic tool loops) + runnable scripts in `examples/`.
+
+## Install
 ```bash
+pip install sof-kernel
+# or editable from source:
 pip install -e ./implementation
 ```
 
-## Quickstart: Developer SDK & `@sof.gate`
+## 2-Minute Quickstart (`sof init`)
+```bash
+sof init ./my-factory
+sof demo
+```
+
+## Architectural Enforcement via `sof-mcp-proxy`
+Wrap *any* downstream stdio MCP server (GitHub, Postgres, Shell, Slack) so every `tools/call` must clear SOF before forwarding:
+```bash
+sof-mcp-proxy --config sof.json --default-policy deny_unlisted -- python3 my_downstream_mcp.py
+```
+
+## Structured LLM Ingestion (`sof.ingest_text`)
 ```python
-from sof_kernel import SOF, GateBlockedError
+from sof_kernel import SOF, OpenAICompatibleExtractor
 
-sof = SOF("factory.db")  # durable SQLite WAL event log + V-H3 replay parity
-sof.scope("S_KernelOpt", fail_closed=True, min_authority="MERGED_PR")
-sof.schema("KernelPatch", roles=["agent", "repo"], required=["commit_sha"])
-
-sof.register_entity("agent-1")
-sof.register_entity("sandbox-cluster")
-sof.assert_policy("sandbox-cluster", "internet_egress", False, scope="S_Compliance", authority="COMPLIANCE_POLICY")
-
-@sof.gate(
-    scope="S_KernelOpt",
-    target_arg="cluster",
-    actor_arg="agent_id",
-    compliance_checks=[("internet_egress", True, "S_Compliance")],
+sof = SOF("factory.db")
+sof.register_entity("payments-api")
+extractor = OpenAICompatibleExtractor(model="qwen2.5:7b", base_url="http://localhost:11434/v1")
+res = sof.ingest_text(
+    "Security SOP-12: payments-api must enforce mTLS in production.",
+    scope="S_Prod",
+    authority="SECURITY_SOP",
+    extractor=extractor,
 )
-def open_network_bridge(agent_id: str, cluster: str):
-    ...  # Automatically blocked with GateBlockedError([HALT_FALSE])
 ```
 
-## Run the Live EIM-1 Guardrail Demo & CLI
+## Running Tests & Examples
 ```bash
-PYTHONPATH=implementation python3 -m sof_kernel.cli demo
-# Inspect any persisted SQLite DB:
-PYTHONPATH=implementation python3 -m sof_kernel.cli audit factory.db
-PYTHONPATH=implementation python3 -m sof_kernel.cli log factory.db
-PYTHONPATH=implementation python3 -m sof_kernel.cli quarantine factory.db
-```
-
-## Connect `sof-mcp` to Any MCP Client (Claude Code, Cursor, Antigravity)
-```json
-{
-  "mcpServers": {
-    "sof-guardrail": {
-      "command": "python3",
-      "args": ["-m", "sof_kernel.mcp_server", "--db", "/path/to/sof_factory.db"],
-      "env": { "PYTHONPATH": "/mnt/storage/Projects/sematics/implementation" }
-    }
-  }
-}
-```
-Exposes 6 MCP tools: `sof_register_entity`, `sof_post_binding`, `sof_judge_policy`, `sof_propose_action`, `sof_list_quarantine`, and `sof_audit`.
-
-## Running Tests & Benchmarks
-```bash
-# Run full Chapter 8 conformance, SQLite replay, @sof.gate & MCP test suite (7/7)
 PYTHONPATH=implementation pytest -v implementation/tests/
-
-# Run mechanical kernel & latency benchmarks (BM-1..BM-5)
-PYTHONPATH=implementation python3 implementation/benchmarks/run_benchmarks.py
+PYTHONPATH=implementation python3 implementation/examples/01_openai_ollama_guarded_agent.py
+PYTHONPATH=implementation python3 implementation/examples/02_langgraph_guard_node.py
+PYTHONPATH=implementation python3 implementation/examples/03_mcp_proxy_eim1_demo.py
 ```

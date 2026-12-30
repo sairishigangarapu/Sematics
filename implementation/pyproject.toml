@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sof-kernel"
-version = "0.1.0"
-description = "Formal Semantic Kernel, @sof.gate SDK, and MCP Guardrail Server for AI Knowledge and Software Factories"
+version = "0.2.0"
+description = "Formal Semantic Kernel, @sof.gate SDK, Structured LLM Ingestion, and MCP Guardrail Proxy for AI Knowledge and Software Factories"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
@@ -38,6 +38,7 @@ dev = ["pytest>=8.0"]
 [project.scripts]
 sof = "sof_kernel.cli:main"
 sof-mcp = "sof_kernel.mcp_server:main"
+sof-mcp-proxy = "sof_kernel.mcp_proxy:main"
 
 [tool.setuptools.packages.find]
 where = ["."]

@@ -96,11 +96,31 @@ def main() -> None:
     p_quar = sub.add_parser("quarantine", help="List quarantined PerceivedReferent hallucinations")
     p_quar.add_argument("db", help="Path to SQLite SOF DB")
 
+    p_init = sub.add_parser("init", help="Scaffold sof.json, initialize SQLite DB, and print MCP config")
+    p_init.add_argument("dir", nargs="?", default=".", help="Target directory (default: current directory)")
+
     sub.add_parser("demo", help="Run the live EIM-1 multi-agent drift guardrail demo")
 
     args = parser.parse_args()
     if args.cmd == "demo":
         run_eim1_guardrail_demo()
+        return
+
+    if args.cmd == "init":
+        from .config import write_starter_config
+        cfg_path = write_starter_config(args.dir)
+        mcp_snippet = {
+            "mcpServers": {
+                "sof-guardrail": {
+                    "command": "sof-mcp",
+                    "args": ["--config", str(cfg_path)],
+                }
+            }
+        }
+        print(f"Initialized SOF config at: {cfg_path}")
+        print(f"SQLite DB initialized at:  {cfg_path.parent / 'sof_factory.db'}")
+        print("\nPaste into your MCP client (Claude Code / Cursor / Antigravity):")
+        print(json.dumps(mcp_snippet, indent=2))
         return
 
     sof = SOF(db_path=args.db)
